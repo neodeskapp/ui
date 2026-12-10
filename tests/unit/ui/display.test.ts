@@ -4,6 +4,7 @@ import qrcode from 'qrcode-generator';
 import { createRawSnippet, flushSync } from 'svelte';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { setStrings } from '../../../src/lib/i18n/i18n.svelte.ts';
+import { setupKit } from '../../../src/lib/kit/host.ts';
 import { sample } from '../helpers/sample-host.svelte.ts';
 import Avatar from '../../../src/lib/ui/Avatar.svelte';
 import BooleanStatus from '../../../src/lib/ui/BooleanStatus.svelte';
@@ -294,6 +295,16 @@ describe('User', () => {
 		render(User, { user: { username: 'lr', first_name: 'Lena', last_name: 'Roth' } });
 		expect(screen.getByText('Lena Roth')).toHaveClass('user-name');
 		expect(document.querySelector('.avatar')).toBeNull();
+	});
+	test("the name passes through the product's personName", () => {
+		setupKit({
+			storagePrefix: 'acme_',
+			personName: (name) => (name === 'Erased account' ? 'Gelöschtes Konto' : name)
+		});
+		render(User, { user: { username: 'Erased account' } });
+		expect(screen.getByText('Gelöschtes Konto')).toHaveClass('user-name');
+		render(User, { user: 'Lena Roth' });
+		expect(screen.getByText('Lena Roth')).toBeInTheDocument();
 	});
 	test('no name gives the empty word', () => {
 		render(User, { user: null, empty: 'Unassigned' });

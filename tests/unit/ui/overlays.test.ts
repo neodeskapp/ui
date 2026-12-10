@@ -331,6 +331,33 @@ describe('confirm() and prompt()', () => {
 		expect(screen.queryByRole('dialog')).toBeNull();
 	});
 
+	test('a list, a closing paragraph and a box that must be ticked before the button works', async () => {
+		const user = userEvent.setup();
+		render(DialogHost);
+		const answer = confirmChecked({
+			title: 'Isolate the device?',
+			message: 'It then reaches only these:',
+			items: ['API: desk.example.com (443/tcp)', 'Relay: relay.example.com (21117/tcp)'],
+			after: 'Name resolution keeps working.',
+			confirmLabel: 'Isolate',
+			check: { label: 'Isolate it anyway', hint: 'Tick the box to isolate it anyway.', required: true }
+		});
+		await tick();
+		const items = within(screen.getByRole('dialog')).getAllByRole('listitem');
+		expect(items.map((li) => li.textContent)).toEqual([
+			'API: desk.example.com (443/tcp)',
+			'Relay: relay.example.com (21117/tcp)'
+		]);
+		expect(screen.getByText('Name resolution keeps working.')).toBeInTheDocument();
+		expect(screen.getByText('Tick the box to isolate it anyway.')).toBeInTheDocument();
+		const confirmBtn = screen.getByRole('button', { name: 'Isolate' });
+		expect(confirmBtn).toBeDisabled();
+		await user.click(screen.getByRole('checkbox', { name: /Isolate it anyway/ }));
+		expect(confirmBtn).toBeEnabled();
+		await user.click(confirmBtn);
+		await expect(answer).resolves.toEqual({ confirmed: true, checked: true });
+	});
+
 	test('confirmChecked shows a checkbox and answers with the button and the box', async () => {
 		const user = userEvent.setup();
 		render(DialogHost);

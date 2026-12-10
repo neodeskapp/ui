@@ -10,6 +10,7 @@ import {
 	isSearchShortcut,
 	norm,
 	searchAll,
+	words,
 	searchGrouped,
 	shortcutHint,
 	type SearchAction,
@@ -61,6 +62,13 @@ describe('searchAll', () => {
 		expect(searchAll('EXTENSIONS', { pages }).map((r) => r.title)).toEqual(['Extensions']);
 		expect(searchAll('settings nothing-like-this', { pages })).toEqual([]);
 		expect(searchAll('   ', { pages })).toEqual([]);
+	});
+
+	test('punctuation around a word goes, inside a word it stays', () => {
+		expect(words('Directory (LDAP)')).toEqual(['directory', 'ldap']);
+		expect(words('"sign-in", 10.0.0.1!')).toEqual(['sign-in', '10.0.0.1']);
+		const ldap = { ...pages[0]!, text: 'Directory', keywords: 'ldap', href: '/ldap' };
+		expect(searchAll('(ldap)', { pages: [ldap] }).map((r) => r.title)).toEqual(['Directory']);
 	});
 
 	test('titles that start with the first word come first, at most six pages', () => {
