@@ -1,0 +1,109 @@
+/**
+ * The playground in a browser: every component page and the frame of both
+ * products, in light and dark, at desktop and phone width. axe finds
+ * nothing, and each screenshot matches its picture in e2e/shots, so a
+ * change to a component shows up in the pull request.
+ */
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Page } from '@playwright/test';
+import { SECTIONS } from '../src/routes/playground/sections.ts';
+
+const THEMES = ['light', 'dark'] as const;
+
+async function settle(page: Page) {
+	await page.evaluate(() => document.fonts.ready);
+	// The galleries copy :hover and :focus rules to classes once the fonts are there
+	if (await page.locator('#kit').count())
+		await page.locator('style[data-kit-states]').waitFor({ state: 'attached' });
+}
+
+async function noAxeViolations(page: Page) {
+	// The WCAG rules, as the products' own browser tests run them
+	const result = await new AxeBuilder({ page })
+		.withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+		.analyze();
+	const found = result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`);
+	expect(found).toEqual([]);
+}
+
+for (const theme of THEMES) {
+	for (const section of SECTIONS) {
+		test(`${section.title}, ${theme}`, async ({ page }) => {
+			await page.goto(`/components/${section.id}${theme === 'dark' ? '?theme=dark' : ''}`);
+			await expect(page.getByRole('heading', { level: 1, name: section.title })).toBeVisible();
+			await settle(page);
+			await expect(page).toHaveScreenshot(`components-${section.id}-${theme}.png`, { fullPage: true });
+			await noAxeViolations(page);
+		});
+	}
+}
+
+const FRAMES = [
+	{ brand: 'neopbx', path: '/admin/people', title: 'People' },
+	{ brand: 'neodesk', path: '/support/devices', title: 'Devices' }
+] as const;
+
+for (const theme of THEMES) {
+	for (const f of FRAMES) {
+		const url = `/frame/${f.brand}${f.path}${theme === 'dark' ? '?theme=dark' : ''}`;
+
+		test(`the ${f.brand} frame, ${theme}`, async ({ page }) => {
+			await page.goto(url);
+			await expect(page.getByRole('heading', { level: 1, name: f.title })).toBeVisible();
+			await settle(page);
+			await expect(page).toHaveScreenshot(`frame-${f.brand}-${theme}.png`);
+			await noAxeViolations(page);
+		});
+
+		test(`the ${f.brand} frame at phone width, with the entry sheet, ${theme}`, async ({ page }) => {
+			await page.setViewportSize({ width: 390, height: 844 });
+			await page.goto(url);
+			await expect(page.getByRole('heading', { level: 1, name: f.title })).toBeVisible();
+			await settle(page);
+			await expect(page).toHaveScreenshot(`frame-${f.brand}-phone-${theme}.png`);
+			await page.locator('.phone-menu-trigger').click();
+			await expect(page.locator('.sheet-bottom')).toBeVisible();
+			await expect(page).toHaveScreenshot(`frame-${f.brand}-phone-sheet-${theme}.png`);
+			await noAxeViolations(page);
+		});
+	}
+}
+
+test('the frame: search, account menu, bell and the viewing-as bar', async ({ page }) => {
+	await page.goto('/frame/neopbx/admin/people?viewing=1');
+	await expect(page.getByRole('region', { name: /Viewing as Olga Berg/ })).toBeVisible();
+	await settle(page);
+	await expect(page).toHaveScreenshot('frame-viewing-as.png');
+
+	await page.keyboard.press('Control+k');
+	const box = page.getByRole('combobox');
+	await box.fill('time');
+	await expect(page.getByRole('option', { name: /Time zone/ })).toBeVisible();
+	// The records come a moment after typing stops
+	await expect(page.getByRole('option', { name: /Erika Mustermann/ })).toBeVisible();
+	await expect(page).toHaveScreenshot('frame-search.png');
+	await noAxeViolations(page);
+	await page.keyboard.press('Escape');
+
+	await page
+		.getByRole('button', { name: /Erika Mustermann/ })
+		.first()
+		.click();
+	await expect(page.getByRole('menu', { name: 'Account' })).toBeVisible();
+	await expect(page).toHaveScreenshot('frame-account-menu.png');
+	await page.keyboard.press('Escape');
+
+	await page
+		.getByRole('button', { name: /Notifications/ })
+		.first()
+		.click();
+	await expect(page.getByRole('menuitem', { name: /New voicemail/ })).toBeVisible();
+	await expect(page).toHaveScreenshot('frame-notifications.png');
+});
+
+test('the start page links every component page', async ({ page }) => {
+	await page.goto('/');
+	for (const s of SECTIONS)
+		await expect(page.getByRole('link', { name: s.title, exact: true })).toBeVisible();
+	await noAxeViolations(page);
+});

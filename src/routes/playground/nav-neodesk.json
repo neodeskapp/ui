@@ -1,0 +1,80 @@
+[
+	{
+		"id": "support",
+		"icon": "supervisor",
+		"text": "Support",
+		"href": "/support/devices",
+		"entries": [
+			{
+				"id": "devices",
+				"href": "/support/devices",
+				"text": "Devices",
+				"keywords": "computers remote",
+				"tabs": [
+					{ "id": "devices-all", "href": "/support/devices", "text": "All devices", "keywords": "" },
+					{ "id": "devices-groups", "href": "/support/devices/groups", "text": "Groups", "keywords": "" }
+				]
+			},
+			{
+				"id": "sessions",
+				"href": "/support/sessions",
+				"text": "Sessions",
+				"keywords": "connections",
+				"tabs": []
+			},
+			{ "id": "chat", "href": "/support/chat", "text": "Chat", "keywords": "messages", "tabs": [] },
+			{
+				"id": "requests",
+				"href": "/support/requests",
+				"text": "Help requests",
+				"keywords": "tickets",
+				"tabs": []
+			}
+		]
+	},
+	{
+		"id": "manage",
+		"icon": "admin",
+		"text": "Manage",
+		"href": "/manage/users",
+		"entries": [
+			{
+				"id": "users",
+				"href": "/manage/users",
+				"text": "Users",
+				"keywords": "people accounts",
+				"tabs": [
+					{ "id": "users-all", "href": "/manage/users", "text": "Users", "keywords": "" },
+					{ "id": "users-roles", "href": "/manage/users/roles", "text": "Roles", "keywords": "" }
+				]
+			},
+			{ "id": "policies", "href": "/manage/policies", "text": "Policies", "keywords": "", "tabs": [] },
+			{ "id": "audit", "href": "/manage/audit", "text": "Audit log", "keywords": "events", "tabs": [] },
+			{ "id": "reports", "href": "/manage/reports", "text": "Reports", "keywords": "", "tabs": [] }
+		]
+	},
+	{
+		"id": "settings",
+		"icon": "admin",
+		"text": "Settings",
+		"href": "/settings/general",
+		"entries": [
+			{ "id": "general", "href": "/settings/general", "text": "General", "keywords": "", "tabs": [] },
+			{
+				"id": "security",
+				"href": "/settings/security",
+				"text": "Security",
+				"keywords": "sign-in",
+				"tabs": []
+			},
+			{
+				"id": "branding",
+				"href": "/settings/branding",
+				"text": "Branding",
+				"keywords": "logo colours",
+				"tabs": []
+			},
+			{ "id": "updates", "href": "/settings/updates", "text": "Updates", "keywords": "", "tabs": [] }
+		]
+	}
+]
