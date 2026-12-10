@@ -22,6 +22,8 @@ export const SAMPLE_USER: KitUser = {
 
 class Sample {
 	appName = $state('Acme');
+	/** railLogo hands a picture; false: the product has no logo */
+	logo = $state(true);
 	serverName = $state('');
 	appVersion = $state('');
 	nav = $state.raw<readonly NavArea[]>([]);
@@ -63,7 +65,7 @@ export function useSampleHost(): Sample {
 		appName: () => s.appName,
 		serverName: () => s.serverName,
 		appVersion: () => s.appVersion,
-		railLogo: (dark) => `/img/acme-${dark ? 'dark' : 'light'}.svg`,
+		railLogo: (dark) => (s.logo ? `/img/acme-${dark ? 'dark' : 'light'}.svg` : ''),
 		helpLinks: () => [
 			{ href: 'https://docs.example.com', icon: 'menu_book', label: 'Documentation' },
 			{ href: 'https://code.example.com', icon: 'code', label: 'Source code' }
