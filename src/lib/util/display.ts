@@ -216,6 +216,7 @@ export type IconMeaning = keyof typeof ICONS;
 
 /** Glyph name for a meaning, or the name itself (letters, digits, underscores only) */
 export function iconName(meaningOrName: string): string {
-	const name = (ICONS as Record<string, string>)[meaningOrName] ?? meaningOrName;
+	const name =
+		(ICONS as Record<string, string>)[meaningOrName] ?? host().icons?.[meaningOrName] ?? meaningOrName;
 	return name.replace(/[^a-z0-9_]/g, '');
 }
