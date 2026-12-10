@@ -70,6 +70,13 @@ export interface KitHost {
 	railLogo(dark: boolean): string;
 	/** Help panel links (documentation, source code) */
 	helpLinks(): readonly HelpLink[];
+	/**
+	 * The product's own icon meanings, meaning to Material Symbols name
+	 * ({ connect: 'desktop_windows' }), for the names the kit's components
+	 * take (Icon, Button's icon). The kit's own meanings (ICONS in
+	 * util/display.ts) win.
+	 */
+	icons?: Readonly<Record<string, string>>;
 
 	/** The areas, entries and tabs the signed-in person may open */
 	nav(): readonly NavArea[];

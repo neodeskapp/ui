@@ -8,6 +8,7 @@ import {
 	initials,
 	statusTone
 } from '../../src/lib/util/display.ts';
+import { setupKit } from '../../src/lib/kit/host.ts';
 import { readPref, writePref } from '../../src/lib/util/storage.ts';
 
 describe('statusTone', () => {
@@ -74,6 +75,12 @@ describe('version, icons', () => {
 		expect(iconName('copy')).toBe('content_copy');
 		expect(iconName('settings')).toBe('settings');
 		expect(iconName('x"><script>')).toBe('xscript');
+	});
+	test("the product's own meanings, after the kit's", () => {
+		setupKit({ storagePrefix: 'acme_', icons: { connect: 'desktop_windows', copy: 'not_this' } });
+		expect(iconName('connect')).toBe('desktop_windows');
+		expect(iconName('copy')).toBe('content_copy');
+		expect(iconName('ban')).toBe('ban');
 	});
 });
 
