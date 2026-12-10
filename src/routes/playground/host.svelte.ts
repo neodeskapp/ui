@@ -47,6 +47,8 @@ class Playground {
 	brand = $state<Brand>('neopbx');
 	/** Entry counts beside the entries, by entry id */
 	badges = $state<Record<string, number>>({ home: 3, requests: 2 });
+	/** The NeoDesk frame with the product's own parts in its places (?parts=1) */
+	parts = $state(false);
 }
 
 export const play = new Playground();
@@ -94,6 +96,19 @@ export function setupPlayground(): void {
 		exactPaths: ['/', frameBase('neopbx'), `${frameBase('neopbx')}/admin`, frameBase('neodesk')],
 		fallbackHref: '/',
 		entryBadge: (_a: NavArea, e: NavEntry) => play.badges[e.id] ?? 0,
+		tabBadge: (_e, t) => (play.parts && t.id === 'devices-groups' ? 4 : 0),
+		badgeLabel: (_item, n) => `${n} waiting`,
+		accountItems: () =>
+			play.parts
+				? [
+						{
+							id: 'devices',
+							icon: 'devices',
+							label: 'Signed-in devices',
+							onselect: () => toast.info('Signed-in devices')
+						}
+					]
+				: [],
 		user: () => SAMPLE_USER,
 		// Every write is someone else's: the read-only hint shows
 		canWrite: () => false,

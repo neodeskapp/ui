@@ -4,12 +4,15 @@
   From 1100 px it docks beside the page (not modal: the page stays usable,
   focus goes to its close button, Escape closes it); below that it is a
   side sheet over the page (modal, Tab stays inside). Either way focus goes
-  back to the Help button when it closes.
+  back to the Help button when it closes. `own` is the product's part at
+  the top of Help (HelpContent).
 -->
 <script lang="ts">
+	import type { Snippet } from 'svelte';
 	import { t } from '#lib/i18n/i18n.svelte.ts';
 	import IconButton from '#lib/ui/IconButton.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
+	import { host } from '#lib/kit/host.ts';
 	import { openLayers } from '#lib/ui/layers.ts';
 	import HelpContent from './HelpContent.svelte';
 
@@ -19,9 +22,10 @@
 		id: string;
 		/** The Help button, for focus when the docked panel closes */
 		opener: HTMLElement | null;
+		own?: Snippet<[{ close: () => void }]>;
 	}
 
-	let { open = $bindable(false), docked, id, opener }: Props = $props();
+	let { open = $bindable(false), docked, id, opener, own }: Props = $props();
 
 	const uid = $props.id();
 	let closeBtn = $state<HTMLButtonElement | null>(null);
@@ -38,7 +42,7 @@
 		if (!open || !docked) return;
 		closeBtn?.focus({ preventScroll: true });
 		const key = (e: KeyboardEvent) => {
-			if (e.key !== 'Escape' || e.defaultPrevented || openLayers() > 0) return;
+			if (e.key !== 'Escape' || e.defaultPrevented || openLayers() > 0 || host().ownsKey?.(e)) return;
 			e.preventDefault();
 			close();
 		};
@@ -53,11 +57,11 @@
 			<h2 class="help-title" id={`${uid}-title`}>{t('nav.help')}</h2>
 			<IconButton bind:element={closeBtn} icon="close" label={t('help.panel.close')} onclick={close} />
 		</div>
-		<div class="help-body"><HelpContent /></div>
+		<div class="help-body"><HelpContent {own} {close} /></div>
 	</aside>
 {:else if open}
 	<Sheet bind:open title={t('nav.help')}>
-		<HelpContent />
+		<HelpContent {own} close={() => (open = false)} />
 	</Sheet>
 {/if}
 

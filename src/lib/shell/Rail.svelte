@@ -1,10 +1,12 @@
 <!--
   Far-left vertical area rail (76 px on desktop, hidden when the signed-in
   account has only one area or on phone widths where PhoneBottomRail takes
-  its place). Holds the logo (setupKit's railLogo), the area links, Help
-  and the account menu at the bottom.
+  its place). Holds the logo (setupKit's railLogo, or the product's `logo`
+  snippet for a logo that is text, inline SVG or an icon), the area links,
+  Help and the account menu at the bottom.
 -->
 <script lang="ts">
+	import type { Snippet } from 'svelte';
 	import { t } from '#lib/i18n/i18n.svelte.ts';
 	import { host } from '#lib/kit/host.ts';
 	import { link } from '#lib/nav.ts';
@@ -20,9 +22,19 @@
 		helpId: string;
 		helpButton?: HTMLButtonElement | null;
 		onhelp: () => void;
+		/** The product's own logo, drawn 28 px high; dark: the dark theme shows */
+		logo?: Snippet<[{ dark: boolean }]>;
 	}
 
-	let { areas, activeAreaId, helpOpen, helpId, helpButton = $bindable(null), onhelp }: Props = $props();
+	let {
+		areas,
+		activeAreaId,
+		helpOpen,
+		helpId,
+		helpButton = $bindable(null),
+		onhelp,
+		logo: ownLogo
+	}: Props = $props();
 
 	const homeHref = $derived(defaultHref(areas));
 	const appName = $derived(host().appName());
@@ -32,7 +44,8 @@
 {#if areas.length > 1}
 	<aside class="rail">
 		<a class="rail-brand" href={link(homeHref)} title={appName} aria-label={appName}>
-			{#if logo}<img class="rail-logo" src={logo} alt="" />{/if}
+			{#if ownLogo}<span class="rail-own-logo">{@render ownLogo({ dark: theme.shown === 'dark' })}</span
+				>{:else if logo}<img class="rail-logo" src={logo} alt="" />{/if}
 		</a>
 
 		<nav class="rail-areas" aria-label={t('shell.areas')}>
@@ -97,6 +110,13 @@
 		width: 28px;
 		height: 28px;
 		object-fit: contain;
+	}
+	.rail-own-logo {
+		display: grid;
+		place-items: center;
+		max-width: 100%;
+		height: 28px;
+		overflow: hidden;
 	}
 	.rail-areas {
 		display: flex;

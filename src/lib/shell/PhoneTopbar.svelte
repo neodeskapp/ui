@@ -1,9 +1,10 @@
 <!--
   Phone-width top bar (<= 767 px): entry-sheet trigger on the start edge
-  (with 44 px minimum touch target), search, notifications and account on
-  the end edge.
+  (with 44 px minimum touch target), the product's `actions` (compact),
+  search, notifications and account on the end edge.
 -->
 <script lang="ts">
+	import type { Snippet } from 'svelte';
 	import { t } from '#lib/i18n/i18n.svelte.ts';
 	import { host } from '#lib/kit/host.ts';
 	import AccountMenu from './AccountMenu.svelte';
@@ -19,9 +20,12 @@
 		onsearch: () => void;
 		/** The bell's notifications; no bell without */
 		notifications?: NotificationFeed;
+		/** The product's buttons, icons only here (compact) */
+		actions?: Snippet<[{ compact: boolean }]>;
 	}
 
-	let { currentLabel, hasSheet, sheetOpen, sheetId, onopenSheet, onsearch, notifications }: Props = $props();
+	let { currentLabel, hasSheet, sheetOpen, sheetId, onopenSheet, onsearch, notifications, actions }: Props =
+		$props();
 
 	const displayLabel = $derived(currentLabel || host().serverName() || host().appName());
 </script>
@@ -47,6 +51,7 @@
 	{/if}
 
 	<div class="phone-topbar-actions">
+		{@render actions?.({ compact: true })}
 		<button type="button" class="phone-icon-btn" aria-label={t('search.title')} onclick={onsearch}>
 			<RailIcon name="search" />
 		</button>

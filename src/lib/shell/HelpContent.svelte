@@ -1,10 +1,13 @@
 <!--
-  What the Help panel shows: in the console, Keyboard shortcuts (a dialog);
+  What the Help panel shows: first the product's own part (`own`: the way
+  back to a setup guide, a page of its console; `close` closes the panel
+  when one of them leaves it), then in the console, Keyboard shortcuts (a dialog);
   the product's own links (setupKit's helpLinks: documentation, the source
   code); and the product's name and version. Every outside link opens a
   new tab without access back to the console.
 -->
 <script lang="ts">
+	import type { Snippet } from 'svelte';
 	import { i18n, t } from '#lib/i18n/i18n.svelte.ts';
 	import { host } from '#lib/kit/host.ts';
 	import Dialog from '#lib/ui/Dialog.svelte';
@@ -21,12 +24,15 @@
 		{ keys: ['Tab', 'Shift Tab'], what: t('help.shortcuts.move') }
 	]);
 
+	let { own, close = () => {} }: { own?: Snippet<[{ close: () => void }]>; close?: () => void } = $props();
+
 	const links = $derived(host().helpLinks());
 	const appName = $derived(host().appName());
 	const appVersion = $derived(host().appVersion());
 </script>
 
 <div class="help-content">
+	{@render own?.({ close })}
 	<section class="help-section">
 		<h3>{t('help.panel.console')}</h3>
 		<ul class="help-links">

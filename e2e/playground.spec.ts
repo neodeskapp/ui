@@ -74,6 +74,32 @@ for (const theme of THEMES) {
 	}
 }
 
+for (const theme of THEMES) {
+	const q = theme === 'dark' ? '&theme=dark' : '';
+
+	test(`the NeoDesk frame with the product's parts in its places, ${theme}`, async ({ page }) => {
+		await page.goto(`/frame/neodesk/support/devices?parts=1${q}`);
+		await expect(page.getByRole('heading', { level: 1, name: 'Devices' })).toBeVisible();
+		await settle(page);
+		await expect(page).toHaveScreenshot(`frame-neodesk-parts-${theme}.png`);
+		await noAxeViolations(page);
+		await page.setViewportSize({ width: 390, height: 844 });
+		await expect(page.getByRole('button', { name: 'Quick support' })).toBeVisible();
+		await expect(page).toHaveScreenshot(`frame-neodesk-parts-phone-${theme}.png`);
+	});
+
+	test(`a page that takes the whole window, with the drawer open, ${theme}`, async ({ page }) => {
+		await page.goto(`/frame/neodesk/support/devices?focus=1${q}`);
+		await expect(page.getByRole('heading', { level: 1, name: 'Devices' })).toBeVisible();
+		await settle(page);
+		await expect(page).toHaveScreenshot(`frame-neodesk-focus-${theme}.png`);
+		await page.getByRole('button', { name: 'Open menu' }).click();
+		await expect(page.getByRole('dialog', { name: 'Support' })).toBeVisible();
+		await expect(page).toHaveScreenshot(`frame-neodesk-focus-drawer-${theme}.png`);
+		await noAxeViolations(page);
+	});
+}
+
 test('the frame: search, account menu, bell and the viewing-as bar', async ({ page }) => {
 	await page.goto('/frame/neopbx/admin/people?viewing=1');
 	await expect(page.getByRole('region', { name: /Viewing as Olga Berg/ })).toBeVisible();

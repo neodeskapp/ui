@@ -1,7 +1,10 @@
 <!--
   The whole frame with a sample menu, as a product renders it: search with
   a setting and an action, a bell with notifications, and the "viewing as"
-  bar with ?viewing=1.
+  bar with ?viewing=1. ?parts=1 puts sample parts of the product into the
+  frame's places (Quick support, a strip, the top of the page, Help, the
+  line under the entry list, a tab count); ?focus=1 shows a page that takes
+  the whole window, with the navigation in a drawer.
 -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
@@ -9,11 +12,18 @@
 	import Frame from '#lib/shell/Frame.svelte';
 	import type { KitNotification, NotificationFeed } from '#lib/shell/NotificationsMenu.svelte';
 	import ViewingAsBanner from '#lib/shell/ViewingAsBanner.svelte';
+	import Button from '#lib/ui/Button.svelte';
+	import IconButton from '#lib/ui/IconButton.svelte';
 	import { frameBase, play } from '../../playground/host.svelte.ts';
 
 	let { children }: { children: Snippet } = $props();
 
 	const viewing = $derived(page.url.searchParams.get('viewing') === '1');
+	const parts = $derived(page.url.searchParams.get('parts') === '1');
+	const focus = $derived(page.url.searchParams.get('focus') === '1');
+	$effect.pre(() => {
+		play.parts = parts;
+	});
 	const base = $derived(frameBase(play.brand));
 
 	const ago = (min: number) => new Date(Date.now() - min * 60_000).toISOString();
@@ -73,7 +83,36 @@
 	const expires = Date.now() + 14 * 60_000;
 </script>
 
-<Frame {search} notifications={feed}>
+{#snippet actions({ compact }: { compact: boolean })}
+	{#if compact}
+		<IconButton icon="support_agent" label="Quick support" />
+	{:else}
+		<Button icon="support_agent">Quick support</Button>
+	{/if}
+{/snippet}
+{#snippet strip()}
+	<div class="sample-strip">Remote session with Front desk, 12 minutes</div>
+{/snippet}
+{#snippet top()}
+	<p class="sample-top"><a href={`${base}/`}>Back to the setup guide</a></p>
+{/snippet}
+{#snippet help({ close }: { close: () => void })}
+	<p><Button variant="link" onclick={close}>Setup guide</Button></p>
+{/snippet}
+{#snippet navFoot()}
+	<span>Powered by NeoDesk</span>
+{/snippet}
+
+<Frame
+	{search}
+	notifications={feed}
+	{focus}
+	actions={parts ? actions : undefined}
+	strip={parts ? strip : undefined}
+	top={parts ? top : undefined}
+	help={parts ? help : undefined}
+	navFoot={parts ? navFoot : undefined}
+>
 	{#snippet banner()}
 		{#if viewing}
 			<ViewingAsBanner
@@ -90,3 +129,15 @@
 	{/snippet}
 	{@render children()}
 </Frame>
+
+<style>
+	.sample-strip {
+		padding: 8px 44px;
+		border-bottom: 1px solid var(--np-line);
+		color: var(--np-ink-2);
+		font-size: 13px;
+	}
+	.sample-top {
+		margin: 0 0 16px;
+	}
+</style>

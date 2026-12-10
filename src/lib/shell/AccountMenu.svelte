@@ -1,7 +1,7 @@
 <!--
   Account menu: the signed-in person with picture or initials, their role
   and their status dot, then My status (online, away, busy), Your account
-  (setupKit's accountHref), Preferences (the account's theme as a choice, saved on the account,
+  (setupKit's accountHref) and the product's accountItems, Preferences (the account's theme as a choice, saved on the account,
   Language, which opens the language list, Accessibility, which opens its
   panel) and Sign out.
 
@@ -130,6 +130,11 @@
 		</div>
 		<MenuDivider />
 		<MenuItem icon="person" href={link(host().accountHref)}>{t('account.title')}</MenuItem>
+		{#each host().accountItems?.() ?? [] as item (item.id)}
+			<MenuItem icon={item.icon} href={item.href ? link(item.href) : undefined} onselect={item.onselect}
+				>{item.label}</MenuItem
+			>
+		{/each}
 		<MenuDivider />
 		<div role="group" aria-labelledby={`${uid}-theme`}>
 			<div class="menu-label" id={`${uid}-theme`}>{t('theme.title')}</div>

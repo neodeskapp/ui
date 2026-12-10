@@ -349,7 +349,8 @@
 								<Icon name={r.icon ?? ICON[r.kind]} />
 								<span class="search-result-main">
 									<span class="search-result-title">{r.title}</span>
-									{#if r.sub}<span class="search-result-sub">{r.sub}</span>{/if}
+									{#if r.code}<span class="search-result-sub"><span class="mono">{r.code}</span> {r.sub}</span
+										>{:else if r.sub}<span class="search-result-sub">{r.sub}</span>{/if}
 								</span>
 							</div>
 						{/each}
