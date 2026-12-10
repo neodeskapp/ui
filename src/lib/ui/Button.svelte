@@ -1,8 +1,9 @@
 <!--
   Button. One primary per view, filled; everything else is a text button
-  without a frame (design/console/README.md, "Flat").
-  variant: secondary (default, a text button in ink), primary (filled),
-  ghost (a text button with a muted icon, for toolbars and row ends),
+  without a frame, in the accent colour so it reads as an action.
+  variant: secondary (default, a text button in the accent colour), primary
+  (filled), ghost (a quiet text button in ink with a muted icon, for an
+  action repeated on every row's end and for toolbars),
   danger (filled, a dialog's answer), danger-quiet (a destructive action on
   the page, a text button in red), link (an action inside running text). size: default or sm. With href it renders a link
   that looks like a button; `download` marks a link to a file (true, or the
@@ -103,14 +104,14 @@
 		gap: var(--space-2);
 		min-height: var(--control-h);
 		padding: 0 var(--control-pad-x);
-		border: 1px solid transparent;
-		border-radius: var(--control-radius);
-		background: transparent;
-		color: var(--text);
+		border: 1px solid var(--btn-line);
+		border-radius: var(--btn-radius);
+		background: var(--btn-bg);
+		color: var(--btn-ink);
+		text-decoration: var(--btn-deco);
 		font: inherit;
 		font-weight: var(--control-weight);
 		line-height: var(--control-leading);
-		text-decoration: none;
 		white-space: nowrap;
 		vertical-align: middle;
 		cursor: pointer;
@@ -119,8 +120,11 @@
 			border-color var(--motion);
 	}
 	.btn:hover {
-		background: var(--hover);
-		color: var(--text);
+		background: var(--btn-hover-bg);
+		color: var(--btn-ink);
+	}
+	.btn > :global(.material-icons) {
+		color: var(--btn-icon);
 	}
 	.btn:disabled,
 	.btn[aria-disabled='true'] {
@@ -134,19 +138,25 @@
 		font-size: 18px;
 	}
 	.btn-primary {
-		background: var(--accent);
-		border-color: var(--accent);
-		color: var(--on-accent);
+		background: var(--btn-primary-bg);
+		border-color: var(--btn-primary-bg);
+		color: var(--btn-primary-ink);
+		text-decoration: none;
 	}
 	.btn-primary:hover {
-		background: var(--accent-hover);
-		border-color: var(--accent-hover);
-		color: var(--on-accent);
+		background: var(--btn-primary-hover);
+		border-color: var(--btn-primary-hover);
+		color: var(--btn-primary-ink);
+	}
+	.btn-primary > :global(.material-icons),
+	.btn-danger > :global(.material-icons) {
+		color: inherit;
 	}
 	.btn-danger {
 		background: var(--danger);
 		border-color: var(--danger);
 		color: var(--on-accent);
+		text-decoration: none;
 	}
 	.btn-danger:hover {
 		background: var(--danger-hover);
@@ -157,10 +167,14 @@
 	.btn-danger-quiet:hover {
 		color: var(--danger);
 	}
+	.btn-danger-quiet > :global(.material-icons) {
+		color: inherit;
+	}
 	/* A link in running text: it sits on the text's baseline and wraps with
 	   it, without the box of a button */
 	.btn-link {
 		display: inline;
+		background: transparent;
 		color: var(--accent);
 		padding: 0;
 		min-height: 0;
@@ -183,6 +197,15 @@
 	}
 	.btn-ghost.btn-sm {
 		gap: var(--space-1);
+	}
+	.btn-ghost,
+	.btn-ghost:hover {
+		border-color: transparent;
+		color: var(--text);
+		text-decoration: none;
+	}
+	.btn-ghost {
+		background: transparent;
 	}
 	.btn-ghost :global(.material-icons) {
 		color: var(--text-muted);

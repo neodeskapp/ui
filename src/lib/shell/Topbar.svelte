@@ -125,8 +125,8 @@
 		height: var(--topbar-h);
 		min-width: 0;
 		padding-inline: 44px;
-		border-bottom: 1px solid var(--np-line);
-		background: var(--np-bg);
+		border-bottom: 1px solid var(--rail-line);
+		background: var(--topbar-bg);
 	}
 	.search-trigger {
 		display: flex;
@@ -139,10 +139,11 @@
 		max-width: 100%;
 		height: 36px;
 		padding: 0 10px 0 12px;
-		border: 0;
-		border-radius: 10px;
-		background: var(--np-fill);
-		color: var(--np-ink-2);
+		border: 0 solid var(--search-line);
+		border-width: var(--search-bw);
+		border-radius: var(--search-radius);
+		background: var(--search-bg);
+		color: var(--search-ink);
 		font: inherit;
 		font-size: 13px;
 		text-align: start;
@@ -191,7 +192,7 @@
 		height: 40px;
 		padding: 0;
 		border: 0;
-		border-radius: 10px;
+		border-radius: var(--shell-radius);
 		background: transparent;
 		color: var(--np-ink-2);
 		cursor: pointer;
@@ -223,7 +224,7 @@
 	}
 	@media (hover: hover) {
 		.search-trigger:hover {
-			background: var(--np-pressed);
+			background: var(--search-hover-bg);
 		}
 		.topbar-icon-btn:hover {
 			background: var(--np-hover);

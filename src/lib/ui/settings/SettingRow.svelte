@@ -298,14 +298,14 @@
 		min-width: 0;
 	}
 	.setting-name {
-		font-weight: 600;
+		font-weight: var(--strong);
 		color: var(--text);
 	}
 	.setting-help {
 		margin: 0;
 		max-width: var(--measure);
 		color: var(--text-muted);
-		font-size: var(--text-sm);
+		font-size: var(--muted-size);
 	}
 	.setting-control {
 		display: flex;
@@ -330,7 +330,6 @@
 		margin: 0;
 		color: var(--danger);
 		font-size: var(--text-sm);
-		font-weight: 600;
 	}
 	.setting-extra {
 		grid-column: 1 / -1;
@@ -383,7 +382,7 @@
 	}
 	.setting-changed {
 		color: var(--text);
-		font-weight: 600;
+		font-weight: var(--strong);
 	}
 	/* Two columns once the group's rows are wide enough: name and help on
 	   the left, the control in a fixed column on the right */

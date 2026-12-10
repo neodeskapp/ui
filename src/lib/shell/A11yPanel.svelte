@@ -104,7 +104,7 @@
 		padding: 0;
 		color: var(--text);
 		font-size: var(--text-md);
-		font-weight: 600;
+		font-weight: var(--strong);
 		line-height: 1.3;
 	}
 	.a11y-hint {

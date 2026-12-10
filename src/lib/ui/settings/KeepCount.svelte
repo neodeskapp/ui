@@ -85,7 +85,7 @@
 		padding-inline-start: calc(var(--check-size) + var(--check-gap));
 	}
 	.keep-label {
-		font-weight: 600;
+		font-weight: var(--strong);
 	}
 	.keep-error {
 		margin: 0;

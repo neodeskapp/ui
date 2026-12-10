@@ -139,12 +139,12 @@
 		align-items: flex-end;
 		justify-content: space-between;
 		gap: var(--space-3) var(--space-5);
-		margin-top: var(--space-5);
-		padding: var(--space-3) var(--space-4);
-		border: 1px solid var(--border);
-		border-radius: var(--radius);
-		background: var(--bg-float);
-		box-shadow: var(--shadow-float);
+		/* A line across the page above it, not a box: like the rows, it hangs
+		   its padding outside the column so its text starts on the page's edge */
+		margin: var(--space-5) calc(-1 * var(--row-pad-x)) 0;
+		padding: var(--space-3) var(--row-pad-x);
+		border-top: 1px solid var(--bar-line);
+		background: var(--bar-bg);
 	}
 	.changes-text {
 		display: flex;
@@ -157,7 +157,7 @@
 		margin: 0;
 	}
 	.changes-count {
-		font-weight: 600;
+		font-weight: var(--strong);
 	}
 	.changes-applies {
 		color: var(--text-muted);
@@ -165,7 +165,6 @@
 	}
 	.changes-error {
 		color: var(--danger);
-		font-weight: 600;
 	}
 	.changes-list {
 		margin: 0;

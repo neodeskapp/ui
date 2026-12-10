@@ -178,10 +178,9 @@
 		max-width: 520px;
 		max-height: calc(100vh - 2 * var(--space-4));
 		max-height: calc(100dvh - 2 * var(--space-4));
-		border: 1px solid var(--rule);
-		border-radius: var(--radius);
+		border: 1px solid var(--float-line);
+		border-radius: var(--float-radius);
 		background: var(--bg-float);
-		box-shadow: var(--shadow-float);
 		color: var(--text);
 		text-align: start;
 	}

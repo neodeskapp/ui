@@ -148,6 +148,23 @@ test('between phone and desktop the top bar fits: the search field gives way to 
 	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(768);
 });
 
+test("a page's own select gets the field style of the kit's Select from the base styles", async ({
+	page
+}) => {
+	await page.goto('/components/kit-fields');
+	const look = (sel: string) =>
+		page
+			.locator(sel)
+			.first()
+			.evaluate((el) => {
+				const c = getComputedStyle(el);
+				return [c.appearance, c.borderTopColor, c.borderRadius, c.minHeight, c.backgroundImage];
+			});
+	const own = await look('select.kit-bare-select');
+	expect(own[0]).toBe('none');
+	expect(own).toEqual(await look('select.form-select'));
+});
+
 test('in a Windows contrast theme the chosen row of a choice list has a frame', async ({ page }) => {
 	await page.emulateMedia({ forcedColors: 'active' });
 	await page.goto('/components/kit-checks');

@@ -52,7 +52,7 @@
 	.form-section-title {
 		margin: 0 0 calc(var(--space-2) - var(--space-4));
 		font-size: var(--text-md);
-		font-weight: 600;
+		font-weight: var(--h2-weight);
 		line-height: 1.3;
 	}
 </style>

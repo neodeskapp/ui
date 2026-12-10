@@ -29,6 +29,7 @@
 		inset-inline-start: var(--space-2);
 		z-index: calc(var(--layer-toast) + 1);
 		padding: var(--space-2) var(--space-3);
+		border: 1px solid var(--float-line);
 		border-radius: var(--radius);
 		background: var(--bg-float);
 		color: var(--accent);
@@ -36,7 +37,6 @@
 	}
 	.skip-link:focus-visible,
 	.skip-link:focus {
-		box-shadow: var(--shadow-float);
 		transform: none;
 	}
 </style>

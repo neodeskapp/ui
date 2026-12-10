@@ -108,7 +108,7 @@
 		min-height: var(--control-h);
 		min-width: 3.75rem;
 		padding: 0 var(--control-pad-x);
-		border-radius: var(--radius);
+		border-radius: var(--seg-radius);
 		color: var(--text-muted);
 		font-weight: var(--control-weight);
 		line-height: var(--control-leading);
@@ -118,15 +118,16 @@
 			background-color var(--motion),
 			color var(--motion);
 	}
-	/* Text choices without frames; the picked one is filled */
+	/* Text choices without frames; the picked one is underlined in ink, like
+	   the chosen filter of a segmented control */
 	.segment input:hover:not(:disabled) + label {
-		background: var(--hover);
 		color: var(--text);
 	}
 	.segment input:checked + label {
-		background: var(--hover);
-		color: var(--text);
-		font-weight: 600;
+		background: var(--seg-on-bg);
+		color: var(--seg-on-ink);
+		font-weight: var(--strong);
+		box-shadow: inset 0 calc(-1 * var(--tab-mark-h)) 0 var(--seg-on-mark);
 	}
 	.segment input:focus-visible + label {
 		z-index: 2;

@@ -120,9 +120,9 @@
 		flex-direction: column;
 		max-height: 84dvh;
 		padding-bottom: env(safe-area-inset-bottom, 0px);
-		border-radius: 18px 18px 0 0;
+		border-top: 1px solid var(--float-line);
+		border-radius: var(--sheet-top-radius) var(--sheet-top-radius) 0 0;
 		background: var(--np-raised);
-		box-shadow: var(--np-shadow);
 		color: var(--np-ink);
 	}
 	.sheet-grabber {
@@ -154,7 +154,7 @@
 		height: 44px;
 		padding: 0;
 		border: 0;
-		border-radius: 10px;
+		border-radius: var(--shell-radius);
 		background: transparent;
 		color: var(--np-ink);
 		cursor: pointer;
@@ -174,7 +174,7 @@
 		min-height: 46px;
 		padding: 0 12px;
 		border: 0;
-		border-radius: 10px;
+		border-radius: var(--shell-radius);
 		background: transparent;
 		color: var(--np-ink-2);
 		font: inherit;
@@ -184,9 +184,9 @@
 		cursor: pointer;
 	}
 	.sheet-nav-item[aria-current='page'] {
-		background: var(--np-fill);
-		color: var(--np-ink);
-		font-weight: 600;
+		background: var(--nav-current-bg);
+		color: var(--nav-current-ink);
+		font-weight: var(--nav-current-weight);
 	}
 	.sheet-sep {
 		height: 1px;

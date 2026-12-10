@@ -62,16 +62,16 @@
 		align-items: stretch;
 		max-width: 100%;
 		min-height: var(--control-h-sm);
-		border: 1px solid var(--rule);
-		border-radius: var(--radius);
-		background: var(--bg-subtle);
+		border: 1px solid var(--value-line);
+		border-radius: var(--field-radius);
+		background: var(--value-bg);
 	}
 	/* One line, cut at the field's end; the field keeps its height */
 	.value {
 		display: block;
 		align-self: center;
 		min-width: 0;
-		padding: 0 var(--space-3);
+		padding: 0 var(--space-3) 0 var(--value-pad, var(--space-3));
 		overflow: hidden;
 		font-family: var(--mono);
 		font-size: var(--text-base);
@@ -88,12 +88,14 @@
 		height: auto;
 		padding: 0 var(--space-3);
 		border: 0;
-		border-inline-start: 1px solid var(--rule);
+		border-inline-start: 1px solid var(--value-line);
 		background: transparent;
-		color: var(--accent);
+		color: var(--btn-ink);
 		font: inherit;
 		font-size: var(--text-sm);
-		font-weight: 600;
+		font-weight: var(--control-weight);
+		text-decoration: var(--btn-deco);
+		text-underline-offset: 4px;
 		cursor: pointer;
 	}
 	.value-field > button > :global(.material-icons) {

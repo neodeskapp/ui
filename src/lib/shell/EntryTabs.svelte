@@ -77,7 +77,7 @@
 		display: flex;
 		align-items: center;
 		gap: 6px;
-		border-bottom: 1px solid var(--np-line);
+		border-bottom: 1px solid var(--rule);
 		overflow-x: auto;
 		scrollbar-width: none;
 	}
@@ -108,8 +108,8 @@
 		position: absolute;
 		inset-inline: 12px;
 		bottom: 0;
-		height: 2px;
-		background: var(--np-ink);
+		height: var(--tab-mark-h);
+		background: var(--tab-mark);
 		content: '';
 	}
 	.page-tab:first-child[aria-current='page']::after {
@@ -117,15 +117,15 @@
 	}
 	.tab-count {
 		margin-inline-start: 6px;
-		color: var(--np-amber);
+		color: var(--count-ink);
 		font-size: 12px;
 		font-weight: 600;
 		font-variant-numeric: var(--np-numbers);
 	}
 	@media (hover: hover) {
 		.page-tab:not([aria-current='page']):hover {
-			border-radius: 6px 6px 0 0;
-			background: var(--np-hover);
+			border-radius: var(--nav-radius) var(--nav-radius) 0 0;
+			background: var(--nav-hover-bg);
 			color: var(--np-ink);
 		}
 	}

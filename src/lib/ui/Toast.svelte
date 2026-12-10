@@ -1,7 +1,8 @@
 <!--
   One toast on one quiet floating surface: a mark in the type's colour
-  (its shape tells the type too), no bar at its edge, "Warning:" or "Error:" in words for those types, an
-  optional title, the message as text, and a close button; with an action
+  (its shape tells the type too), no bar at its edge, an optional title,
+  "Warning:" or "Error:" in words for those types when there is no title
+  (a title says the tone itself, so it isn't said twice), the message as text, and a close button; with an action
   (Undo after a save) a button under the message that runs it and closes
   the toast. Shown by ToastHost; pages call toast.success() and the like.
   Time stops while the pointer or focus is on it. An undo action names its
@@ -50,7 +51,8 @@
 	<div class="toast-content">
 		{#if toast.title}<div class="toast-title" aria-hidden="true">{toast.title}</div>{/if}
 		<div class="toast-message" aria-hidden="true">
-			{#if tonePrefix(toast.type)}<strong class="toast-tone">{tonePrefix(toast.type)}:</strong>{/if}
+			{#if !toast.title && tonePrefix(toast.type)}<strong class="toast-tone">{tonePrefix(toast.type)}:</strong
+				>{/if}
 			{toast.message}
 		</div>
 		{#if toast.action}
@@ -92,10 +94,9 @@
 		box-sizing: border-box;
 		width: min(380px, calc(100vw - 2 * var(--space-4)));
 		padding: var(--space-3);
-		border: 1px solid var(--rule);
-		border-radius: var(--radius);
+		border: 1px solid var(--float-line);
+		border-radius: var(--float-radius);
 		background: var(--bg-float);
-		box-shadow: var(--shadow-float);
 		color: var(--text);
 		pointer-events: auto;
 	}
@@ -123,7 +124,7 @@
 		min-width: 0;
 	}
 	.toast-title {
-		font-weight: 600;
+		font-weight: var(--strong);
 		overflow-wrap: anywhere;
 	}
 	.toast-message {
@@ -132,7 +133,7 @@
 	}
 	.toast-content :global(.toast-action) {
 		margin-top: var(--space-1);
-		font-weight: 600;
+		font-weight: var(--control-weight);
 	}
 	@media (pointer: coarse) {
 		.toast-content :global(.toast-action) {

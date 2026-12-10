@@ -51,7 +51,7 @@
 		display: block;
 		height: 0.75em;
 		max-width: 100%;
-		border-radius: var(--radius-sm);
+		border-radius: var(--radius);
 		background: var(--hover);
 		/* About 1.4 s a pulse; none when --motion is 0 */
 		animation: skeleton-pulse calc(var(--motion) * 12) ease-in-out infinite alternate;

@@ -78,6 +78,6 @@
 		max-width: var(--measure);
 	}
 	.notice-title {
-		font-weight: 600;
+		font-weight: var(--strong);
 	}
 </style>

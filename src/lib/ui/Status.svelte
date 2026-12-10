@@ -38,7 +38,9 @@
 		box-sizing: border-box;
 		width: 8px;
 		height: 8px;
-		border: 1.5px solid var(--text-muted);
+		/* Neutral (offline, off): a ring as heavy as the dot is wide, so it
+		   shows as plainly as the filled dot of good */
+		border: 2px solid var(--text-muted);
 		border-radius: 50%;
 		forced-color-adjust: none;
 	}

@@ -91,14 +91,13 @@
 	}
 	.save-bar.is-dirty .save-status {
 		color: var(--warning);
-		font-weight: 600;
+		font-weight: var(--strong);
 	}
 	.save-status.is-ok {
 		color: var(--success);
 	}
 	.save-status.is-error {
 		color: var(--danger);
-		font-weight: 600;
 	}
 	/* Above the bottom navigation on phones */
 	@media (max-width: 767px) {

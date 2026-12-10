@@ -268,7 +268,7 @@
 		border-bottom: 1px solid var(--rule);
 	}
 	.notif-title {
-		font-weight: 600;
+		font-weight: var(--strong);
 	}
 	.notif-foot {
 		display: flex;

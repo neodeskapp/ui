@@ -155,9 +155,8 @@
 		display: flex;
 		flex-direction: column;
 		width: min(300px, calc(100vw - 48px));
-		border-inline-end: 1px solid var(--np-line);
+		border-inline-end: 1px solid var(--float-line);
 		background: var(--np-raised);
-		box-shadow: var(--np-shadow);
 		color: var(--np-ink);
 	}
 	.drawer-head {
@@ -184,7 +183,7 @@
 		height: 40px;
 		padding: 0;
 		border: 0;
-		border-radius: 10px;
+		border-radius: var(--shell-radius);
 		background: transparent;
 		color: var(--np-ink-2);
 		cursor: pointer;
@@ -205,7 +204,7 @@
 		min-width: 0;
 		min-height: 54px;
 		padding: 6px 2px;
-		border-radius: 10px;
+		border-radius: var(--shell-radius);
 		color: var(--np-ink-2);
 		font-size: 11px;
 		font-weight: 500;
@@ -218,8 +217,8 @@
 		white-space: nowrap;
 	}
 	.drawer-area[aria-current='true'] {
-		background: var(--np-pressed);
-		color: var(--np-ink);
+		background: var(--rail-current-bg);
+		color: var(--rail-current-ink);
 		font-weight: 600;
 	}
 	.drawer-list {
@@ -237,18 +236,18 @@
 		justify-content: space-between;
 		min-height: 40px;
 		padding: 0 10px;
-		border-radius: var(--np-radius-s);
+		border-radius: var(--nav-radius);
 		color: var(--np-ink-2);
 		font-size: 14px;
 		text-decoration: none;
 	}
 	.drawer-entry[aria-current='page'] {
-		background: var(--np-fill);
-		color: var(--np-ink);
-		font-weight: 600;
+		background: var(--nav-current-bg);
+		color: var(--nav-current-ink);
+		font-weight: var(--nav-current-weight);
 	}
 	.drawer-count {
-		color: var(--np-amber);
+		color: var(--count-ink);
 		font-size: 12px;
 		font-weight: 600;
 		font-variant-numeric: var(--np-numbers);
@@ -260,10 +259,13 @@
 		font-size: 12px;
 	}
 	@media (hover: hover) {
-		.drawer-close:hover,
+		.drawer-close:hover {
+			background: var(--np-hover);
+			color: var(--np-ink);
+		}
 		.drawer-area:not([aria-current='true']):hover,
 		.drawer-entry:not([aria-current='page']):hover {
-			background: var(--np-hover);
+			background: var(--nav-hover-bg);
 			color: var(--np-ink);
 		}
 	}

@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { flushSync } from 'svelte';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import ToastHost from '../../../src/lib/ui/ToastHost.svelte';
-import { dismissAll, show, toasts } from '../../../src/lib/ui/toasts.svelte.ts';
+import { dismissAll, show, spokenText, toasts } from '../../../src/lib/ui/toasts.svelte.ts';
 
 afterEach(() => dismissAll());
 
@@ -66,5 +66,32 @@ describe('a toast with an action', () => {
 		} finally {
 			vi.useRealTimers();
 		}
+	});
+});
+
+describe('the tone of a toast', () => {
+	test('without a title, a warning or an error says its tone in words before the message', () => {
+		render(ToastHost);
+		show({ type: 'warning', message: 'Restart needed to apply.' });
+		flushSync();
+		expect(document.querySelector('.toast-message')).toHaveTextContent('Warning: Restart needed to apply.');
+	});
+
+	test('with a title, the tone is not said again in front of the message', () => {
+		render(ToastHost);
+		show({ type: 'error', title: 'Could not save', message: 'The server did not answer.' });
+		show({ type: 'warning', title: 'Warning', message: 'Restart needed to apply.' });
+		flushSync();
+		const messages = [...document.querySelectorAll('.toast-message')].map((m) => m.textContent?.trim());
+		expect(messages.sort()).toEqual(['Restart needed to apply.', 'The server did not answer.']);
+	});
+
+	test('a screen reader hears the tone once', () => {
+		expect(spokenText({ type: 'error', title: 'Could not save', message: 'No answer.' })).toBe(
+			'Error: Could not save. No answer.'
+		);
+		expect(spokenText({ type: 'warning', title: 'Warning', message: 'Restart needed.' })).toBe(
+			'Warning. Restart needed.'
+		);
 	});
 });

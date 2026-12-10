@@ -190,7 +190,7 @@
 		width: var(--check-size);
 		height: var(--check-size);
 		border: 1px solid var(--border);
-		border-radius: var(--radius-sm);
+		border-radius: var(--radius);
 		background: var(--bg);
 	}
 	/* Next to 20px icons in a mixed menu, centred in their slot */

@@ -415,7 +415,7 @@
 		position: relative;
 		direction: ltr; /* time runs left to right in every language */
 		min-width: 0;
-		border-radius: var(--radius-sm);
+		border-radius: var(--radius);
 	}
 	.chart-plot svg {
 		display: block;
@@ -494,10 +494,9 @@
 		z-index: 2;
 		min-width: 96px;
 		padding: var(--space-2) var(--space-3);
-		border: 1px solid var(--rule);
-		border-radius: var(--radius);
+		border: 1px solid var(--float-line);
+		border-radius: var(--float-radius);
 		background: var(--bg-float);
-		box-shadow: var(--shadow-float);
 		color: var(--text-muted);
 		font-size: var(--text-sm);
 		pointer-events: none;
@@ -607,9 +606,9 @@
 		border-top: 1px solid var(--rule);
 		border-bottom: 1px solid var(--rule);
 		background: var(--bg);
-		color: var(--text-muted);
-		font-size: var(--text-sm);
-		font-weight: 600;
+		color: var(--th-ink);
+		font-size: var(--th-size);
+		font-weight: var(--strong);
 		text-align: start;
 		white-space: nowrap;
 	}

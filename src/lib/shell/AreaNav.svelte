@@ -108,8 +108,8 @@
 		width: var(--nav-w);
 		height: calc(100vh - var(--viewing-banner-h, 0px));
 		height: calc(100dvh - var(--viewing-banner-h, 0px));
-		border-inline-end: 1px solid var(--np-line);
-		background: var(--np-bg);
+		border-inline-end: 1px solid var(--rail-line);
+		background: var(--entry-bg);
 	}
 	.area-nav-head {
 		display: flex;
@@ -117,7 +117,7 @@
 		align-items: center;
 		height: var(--topbar-h);
 		padding: 0 18px;
-		border-bottom: 1px solid var(--np-line);
+		border-bottom: 1px solid var(--rail-line);
 	}
 	.site-name {
 		overflow: hidden;
@@ -140,12 +140,12 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		min-height: 38px;
+		min-height: var(--nav-h);
 		padding: 0 10px;
-		border-radius: var(--np-radius-s);
-		color: var(--np-ink-2);
-		font-size: 14px;
-		font-weight: 450;
+		border-radius: var(--nav-radius);
+		color: var(--nav-ink);
+		font-size: var(--nav-size);
+		font-weight: var(--nav-weight);
 		text-decoration: none;
 		transition:
 			background-color var(--np-motion-fill),
@@ -165,12 +165,12 @@
 		font-weight: 600;
 		font-variant-numeric: var(--np-numbers);
 		text-align: end;
-		color: var(--np-amber);
+		color: var(--count-ink);
 	}
 	.nav-entry[aria-current='page'] {
-		background: var(--np-fill);
-		color: var(--np-ink);
-		font-weight: 600;
+		background: var(--nav-current-bg);
+		color: var(--nav-current-ink);
+		font-weight: var(--nav-current-weight);
 	}
 	@media (forced-colors: active) {
 		.nav-entry[aria-current='page'] {
@@ -191,7 +191,7 @@
 		justify-content: space-between;
 		gap: 8px;
 		padding: 10px 12px;
-		border-top: 1px solid var(--np-line);
+		border-top: 1px solid var(--rail-line);
 	}
 	.foot-icon-btn {
 		display: grid;
@@ -200,7 +200,7 @@
 		height: 38px;
 		padding: 0;
 		border: 0;
-		border-radius: 10px;
+		border-radius: var(--shell-radius);
 		background: transparent;
 		color: var(--np-ink-2);
 		cursor: pointer;
@@ -208,7 +208,7 @@
 	@media (hover: hover) {
 		.nav-entry:not([aria-current='page']):hover,
 		.foot-icon-btn:hover {
-			background: var(--np-hover);
+			background: var(--nav-hover-bg);
 			color: var(--np-ink);
 		}
 	}

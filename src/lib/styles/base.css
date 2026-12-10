@@ -100,20 +100,21 @@ h4,
 h5,
 h6 {
 	margin: 0;
-	font-weight: 600;
+	font-weight: var(--strong);
 	line-height: 1.25;
 	color: var(--text);
 }
 
 h1 {
 	font-family: var(--font-display);
-	font-weight: 500;
+	font-weight: var(--title-weight);
 	font-size: var(--title-size);
 	line-height: var(--title-line);
-	letter-spacing: -0.02em;
+	letter-spacing: var(--title-tracking);
 }
 h2 {
-	font-size: var(--text-md);
+	font-size: var(--h2-size);
+	font-weight: var(--h2-weight);
 }
 h3,
 h4,
@@ -200,6 +201,67 @@ hr {
 }
 .text-warning {
 	color: var(--warning);
+}
+
+/* ── Selects ──
+   Every single-line select has the console's field frame and a chevron of
+   its own, drawn from two strokes in the muted text colour, so a bare
+   <select> in a page looks like the Select component (which takes its frame
+   from here too). :where() keeps this at zero specificity: a page that
+   styles its select keeps its own rules. Windows contrast themes get the
+   system's select back. */
+:where(select:not([multiple], [size])) {
+	--chevron: var(--text-muted);
+	min-height: var(--control-h);
+	padding-block: 0;
+	padding-inline: var(--control-pad-x-sm) calc(var(--control-pad-x-sm) + 20px);
+	border: var(--field-bw) solid var(--field-line);
+	border-radius: var(--field-radius);
+	background-color: var(--field-bg);
+	background-image:
+		linear-gradient(
+			45deg,
+			transparent calc(50% - 0.8px),
+			var(--chevron) calc(50% - 0.8px),
+			var(--chevron) calc(50% + 0.8px),
+			transparent calc(50% + 0.8px)
+		),
+		linear-gradient(
+			135deg,
+			transparent calc(50% - 0.8px),
+			var(--chevron) calc(50% - 0.8px),
+			var(--chevron) calc(50% + 0.8px),
+			transparent calc(50% + 0.8px)
+		);
+	background-position:
+		right calc(var(--control-pad-x-sm) + 5px) center,
+		right var(--control-pad-x-sm) center;
+	background-size: 5px 5px;
+	background-repeat: no-repeat;
+	color: var(--text);
+	font: inherit;
+	line-height: var(--control-leading);
+	appearance: none;
+	cursor: pointer;
+}
+:where(select:not([multiple], [size])):dir(rtl) {
+	background-position:
+		left var(--control-pad-x-sm) center,
+		left calc(var(--control-pad-x-sm) + 5px) center;
+}
+:where(select:not([multiple], [size])):disabled {
+	background-color: var(--field-off-bg);
+	color: var(--text-muted);
+	cursor: not-allowed;
+}
+:where(select[aria-invalid='true']) {
+	border-color: var(--danger);
+}
+@media (forced-colors: active) {
+	:where(select:not([multiple], [size])) {
+		padding-inline-end: var(--control-pad-x-sm);
+		appearance: auto;
+	}
 }
 
 /* ── Checkboxes and radios ──

@@ -60,6 +60,34 @@ the source with its own Svelte, SvelteKit and Vite. There is no npm package and 
    it uses with the English text. Translations stay in the product's language files, and a test in
    the product fails when one of these keys is missing in a language.
 
+## The look
+
+The console is flat: a page is one surface, and rows, space and type give it its order instead of
+cards and boxes. The values live in the "Look" block of `styles/tokens.css`, which every component
+reads.
+
+- **Corners:** 4 px on everything that has a corner (controls, rows, menus, dialogs, sheets, tags,
+  the rail). Avatars and status dots stay round.
+- **Fields:** one style for inputs, selects, text areas and search fields, the top bar's search
+  included: a 1 px outline in the border colour on the page. A bare `<select>` in a product page gets
+  the same frame and chevron from `base.css`. The chevron is a background image, so a page that styles
+  its select sets `background-color`, not `background`; a page that draws its own arrow sets
+  `appearance: auto` or its own background.
+- **Actions:** one filled primary button per view. Every other action is a text button in the accent
+  colour, with a light accent tint on hover. A ghost button, for an action repeated at every row's
+  end or in a toolbar, is in ink with a muted icon.
+- **Where you are:** the open area and the open entry are filled and in ink; hover only darkens the
+  ink. The open tab and the chosen filter of a segmented control are underlined in ink.
+- **Layers:** menus, dialogs, sheets, toasts and tooltips have a line around them and no shadow;
+  dialogs and sheets have a scrim behind them. The save bar of a changed form is a line above it, not
+  a box.
+- **Type:** titles and section headings are semibold; labels, row titles, setting names and table
+  headings are medium; error text is regular. Counts next to entries and tabs are in the accent
+  colour, never in a state colour.
+- **States:** each status tone has its own mark (a filled dot, an hourglass, a ring, a triangle, a
+  square), so colour is never the only cue. A toast says its tone in words only when it has no
+  title.
+
 ## Change a component
 
 1. Work in a branch of this repository: `npm ci`, then `npm run dev` opens the playground on port

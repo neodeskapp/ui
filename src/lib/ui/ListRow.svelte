@@ -149,7 +149,7 @@
 	.list-row.has-target:hover,
 	.list-row[aria-current='true'],
 	.list-row.is-current {
-		background: var(--bg-subtle);
+		background: var(--row-hover-bg);
 		color: var(--text);
 	}
 	.row-main {
@@ -157,12 +157,12 @@
 		min-width: 0;
 	}
 	.row-title {
-		font-weight: 600;
+		font-weight: var(--strong);
 	}
 	.row-sub {
 		display: block;
 		color: var(--text-muted);
-		font-size: var(--text-sm);
+		font-size: var(--muted-size);
 	}
 	.row-end {
 		display: flex;
@@ -204,7 +204,7 @@
 	/* A count that leads a row: "3  Enrollment requests" */
 	.row-count {
 		min-width: 2ch;
-		font-weight: 700;
+		font-weight: 600;
 		font-variant-numeric: tabular-nums;
 		text-align: end;
 	}
@@ -232,7 +232,7 @@
 		background: none;
 		color: inherit;
 		font: inherit;
-		font-weight: 600;
+		font-weight: var(--strong);
 		text-align: start;
 		text-decoration: none;
 		cursor: pointer;

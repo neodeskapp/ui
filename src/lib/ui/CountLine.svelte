@@ -53,7 +53,7 @@
 	}
 	.count-line :global(strong) {
 		color: var(--text);
-		font-weight: 600;
+		font-weight: var(--strong);
 		font-variant-numeric: tabular-nums;
 	}
 </style>

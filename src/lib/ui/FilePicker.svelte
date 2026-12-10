@@ -42,17 +42,23 @@
 	.file-picker::file-selector-button {
 		min-height: var(--control-h);
 		margin-inline-end: var(--space-3);
-		padding: 0 14px;
-		border: 1px solid var(--border);
-		border-radius: var(--radius);
-		background: var(--bg);
-		color: var(--text);
+		padding: 0 var(--control-pad-x);
+		border: 0;
+		border-radius: var(--btn-radius);
+		background: var(--btn-bg);
+		color: var(--btn-ink);
 		font: inherit;
-		font-weight: 600;
+		font-weight: var(--control-weight);
 		cursor: pointer;
 	}
 	.file-picker::file-selector-button:hover {
-		background: var(--hover);
+		background: var(--btn-hover-bg);
+	}
+	/* Windows contrast themes: the button gets the system's frame back */
+	@media (forced-colors: active) {
+		.file-picker::file-selector-button {
+			border: 1px solid ButtonText;
+		}
 	}
 	.file-picker[aria-invalid='true']::file-selector-button {
 		border-color: var(--danger);

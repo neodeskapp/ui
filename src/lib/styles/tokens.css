@@ -70,12 +70,11 @@
 	--space-6: 32px;
 	--space-7: 48px;
 
-	/* Shape */
+	/* Shape: one corner for everything that has one (controls, rows, menus,
+	   dialogs, sheets, tags, the rail). Round things stay round (avatars,
+	   status dots). Nothing casts a shadow: a layer over the page has a line
+	   around it and, for dialogs and sheets, a scrim behind it. */
 	--radius: 4px;
-	--radius-sm: 3px;
-
-	/* Only floating things cast a shadow; nothing on the page has one */
-	--shadow-float: 0 6px 24px rgba(0, 0, 0, 0.14), 0 1px 3px rgba(0, 0, 0, 0.1);
 
 	/* Motion: state changes only */
 	--motion: 120ms;
@@ -145,10 +144,9 @@
 	--content-max: 1600px;
 	--side-w: 360px;
 
-	/* Rail shell tokens. The console is flat ("Flat" in the README): a page
-	   is one surface. There are no tints or card radii here; --np-fill,
-	   --np-hover and --np-pressed fill controls and states, --np-raised and
-	   --np-shadow are for layers that float (menus, sheets, dialogs, toasts). */
+	/* Frame tokens. The console is flat: a page is one surface. --np-fill and
+	   --np-pressed fill the open entry and the open area, --np-raised is the
+	   surface of layers that float (menus, sheets, dialogs, toasts). */
 	--np-bg: var(--bg-primary, #ffffff);
 	--np-rail: #f5f7f4;
 	--np-raised: var(--bg-elevated, #ffffff);
@@ -167,20 +165,100 @@
 	--np-red-ink: var(--danger, #b42228);
 	--np-amber: var(--warning, #9a5b00);
 	--np-scrim: rgb(20 26 23 / 0.28);
-	--np-shadow: 0 12px 40px rgb(20 28 24 / 0.16);
 	--np-font-display: var(--font-display);
 	--np-font-text: var(--font);
 	--np-numbers: tabular-nums lining-nums;
-	--np-radius-s: 8px;
 	--np-motion-press: 110ms;
 	--np-motion-fill: 120ms;
 	--np-motion-sheet: 160ms;
 	--np-press-scale: 0.98;
+
+	/* Look: what the components draw with, in one place.
+	   Type: labels, row titles, setting names and table headings are medium
+	   (--strong), titles and section headings semibold. */
+	--strong: 500;
+	--title-weight: 600;
+	--title-tracking: -0.015em;
+	--h2-size: 1.0625rem; /* 17px */
+	--h2-weight: 600;
+	--muted-size: var(--text-sm); /* help lines and second lines of rows */
+	/* Fields: one style for every input, select, text area and search field,
+	   the top bar's search included: outlined in --border, on the page */
+	--field-bg: var(--bg);
+	--field-line: var(--border);
+	--field-bw: 1px;
+	--field-radius: var(--radius);
+	--field-off-bg: var(--bg-subtle);
+	--search-bg: var(--field-bg);
+	--search-hover-bg: var(--field-bg);
+	--search-line: var(--field-line);
+	--search-bw: var(--field-bw);
+	--search-radius: var(--field-radius);
+	--search-ink: var(--text-muted);
+	/* Buttons: one filled primary per view; every other action is a text
+	   button in the accent colour, so it reads as something to press. A
+	   ghost button (a quiet action at a row's end or in a toolbar) is in
+	   ink with a muted icon. Hover tints the background. */
+	--btn-ink: var(--accent);
+	--btn-icon: currentColor;
+	--btn-bg: transparent;
+	--btn-line: transparent;
+	--btn-hover-bg: color-mix(in srgb, var(--accent) 8%, transparent);
+	--btn-deco: none;
+	--btn-primary-bg: var(--accent);
+	--btn-primary-hover: var(--accent-hover);
+	--btn-primary-ink: var(--on-accent);
+	--btn-radius: var(--radius);
+	/* The frame: the open area and the open entry are filled and in ink;
+	   hover only darkens the ink, so it never looks like the open one. The
+	   open tab and the chosen filter are underlined in ink. */
+	--shell-radius: var(--radius);
+	--nav-radius: var(--radius);
+	--nav-h: 38px;
+	--nav-size: 14px;
+	--nav-ink: var(--np-ink-2);
+	--nav-weight: 450;
+	--nav-hover-bg: transparent;
+	--nav-current-bg: var(--np-fill);
+	--nav-current-ink: var(--np-ink);
+	--nav-current-weight: 600;
+	--entry-bg: var(--np-bg);
+	--rail-bg: var(--np-rail);
+	--rail-ink: var(--np-ink-2);
+	--rail-hover-bg: transparent;
+	--rail-current-bg: var(--np-pressed);
+	--rail-current-ink: var(--np-ink);
+	--rail-line: var(--np-line);
+	--topbar-bg: var(--np-bg);
+	--tab-mark: var(--np-ink);
+	--tab-mark-h: 2px;
+	/* Counts next to entries and tabs: the accent, never a state colour */
+	--count-ink: var(--accent);
+	--seg-on-bg: transparent;
+	--seg-on-ink: var(--text);
+	--seg-on-mark: var(--tab-mark);
+	--seg-radius: var(--radius);
+	/* Rows of lists and tables */
+	--row-hover-bg: var(--bg-subtle);
+	--row-selected-bg: var(--hover);
+	--th-ink: var(--text-muted);
+	--th-size: var(--text-sm);
+	/* Layers over the page (menus, dialogs, sheets, toasts, tooltips): a
+	   line around them, no shadow. The save bar of a changed form is a
+	   line above it across the page, not a box. */
+	--float-line: var(--np-line-strong);
+	--float-radius: var(--radius);
+	--sheet-top-radius: var(--radius);
+	--bar-bg: var(--bg);
+	--bar-line: var(--np-line-strong);
+	/* Copy fields (ValueField): the value as text, the copy button beside it */
+	--value-bg: transparent;
+	--value-line: transparent;
+	--value-pad: 0;
 }
 
 :root[data-theme='dark'] {
 	--on-accent: #0c1b1e;
-	--shadow-float: 0 8px 28px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.4);
 	--np-rail: #181b1b;
 	--np-fill: #1e2222;
 	--np-hover: #232828;
@@ -190,7 +268,6 @@
 	--np-line: #29302f;
 	--np-line-strong: #3d4645;
 	--np-scrim: rgb(0 0 0 / 0.56);
-	--np-shadow: 0 12px 40px rgb(0 0 0 / 0.6);
 }
 
 :root[data-theme='dark'] {

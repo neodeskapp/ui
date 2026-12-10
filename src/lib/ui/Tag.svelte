@@ -28,7 +28,7 @@
 		max-width: 100%;
 		min-height: 22px;
 		padding: 0 6px;
-		border-radius: var(--radius-sm);
+		border-radius: var(--radius);
 		background: var(--tag-bg);
 		color: var(--text);
 		font-size: var(--text-sm);
