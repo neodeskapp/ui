@@ -298,14 +298,14 @@
 		min-width: 0;
 	}
 	.setting-name {
-		font-weight: 600;
+		font-weight: var(--strong);
 		color: var(--text);
 	}
 	.setting-help {
 		margin: 0;
 		max-width: var(--measure);
 		color: var(--text-muted);
-		font-size: var(--text-sm);
+		font-size: var(--muted-size);
 	}
 	.setting-control {
 		display: flex;

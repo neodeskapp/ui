@@ -51,8 +51,8 @@
 			grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
 			min-height: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px));
 			padding: 0 8px calc(4px + env(safe-area-inset-bottom, 0px));
-			border-top: 1px solid var(--np-line);
-			background: var(--np-rail);
+			border-top: 1px solid var(--rail-line);
+			background: var(--rail-bg);
 		}
 		.phone-bottom-rail.is-inline {
 			position: relative;
@@ -67,22 +67,22 @@
 			justify-content: center;
 			gap: 2px;
 			min-height: 44px;
-			color: var(--np-ink-2);
+			color: var(--rail-ink);
 			font-size: 11px;
 			font-weight: 500;
 			line-height: 14px;
 			text-decoration: none;
 		}
 		.bottom-rail-btn[aria-current='true'] {
-			color: var(--np-ink);
+			color: var(--rail-current-ink);
 			font-weight: 600;
 		}
 		.bottom-rail-btn[aria-current='true']::before {
 			position: absolute;
 			top: 0;
 			width: 28px;
-			height: 2px;
-			background: var(--np-ink);
+			height: var(--tab-mark-h);
+			background: var(--rail-current-ink);
 			content: '';
 		}
 	}

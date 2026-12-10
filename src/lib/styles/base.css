@@ -100,20 +100,21 @@ h4,
 h5,
 h6 {
 	margin: 0;
-	font-weight: 600;
+	font-weight: var(--strong);
 	line-height: 1.25;
 	color: var(--text);
 }
 
 h1 {
 	font-family: var(--font-display);
-	font-weight: 500;
+	font-weight: var(--title-weight);
 	font-size: var(--title-size);
 	line-height: var(--title-line);
-	letter-spacing: -0.02em;
+	letter-spacing: var(--title-tracking);
 }
 h2 {
-	font-size: var(--text-md);
+	font-size: var(--h2-size);
+	font-weight: var(--h2-weight);
 }
 h3,
 h4,

@@ -141,10 +141,11 @@
 		gap: var(--space-3) var(--space-5);
 		margin-top: var(--space-5);
 		padding: var(--space-3) var(--space-4);
-		border: 1px solid var(--border);
-		border-radius: var(--radius);
-		background: var(--bg-float);
-		box-shadow: var(--shadow-float);
+		border: 0 solid var(--bar-line);
+		border-width: var(--bar-bw);
+		border-radius: var(--bar-radius);
+		background: var(--bar-bg);
+		box-shadow: var(--bar-shadow);
 	}
 	.changes-text {
 		display: flex;
@@ -157,7 +158,7 @@
 		margin: 0;
 	}
 	.changes-count {
-		font-weight: 600;
+		font-weight: var(--strong);
 	}
 	.changes-applies {
 		color: var(--text-muted);

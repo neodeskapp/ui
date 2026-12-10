@@ -76,8 +76,8 @@
 			gap: 8px;
 			height: var(--topbar-h);
 			padding: 0 12px 0 8px;
-			border-bottom: 1px solid var(--np-line);
-			background: var(--np-bg);
+			border-bottom: 1px solid var(--rail-line);
+			background: var(--topbar-bg);
 		}
 		.phone-menu-trigger,
 		.phone-menu-static {
@@ -88,7 +88,7 @@
 			min-height: 44px;
 			padding: 0 10px 0 8px;
 			border: 0;
-			border-radius: 10px;
+			border-radius: var(--shell-radius);
 			background: transparent;
 			color: var(--np-ink);
 			font: inherit;
@@ -117,7 +117,7 @@
 			height: 44px;
 			padding: 0;
 			border: 0;
-			border-radius: 10px;
+			border-radius: var(--shell-radius);
 			background: transparent;
 			color: var(--np-ink);
 			cursor: pointer;

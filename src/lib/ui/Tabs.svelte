@@ -163,7 +163,7 @@
 	}
 	/* The open tab: in ink, underlined in ink, like the tabs under a page's title */
 	.tab[aria-selected='true'] {
-		border-bottom-color: var(--text);
+		border-bottom-color: var(--tab-mark);
 		color: var(--text);
 		font-weight: 600;
 	}

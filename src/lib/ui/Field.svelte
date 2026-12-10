@@ -126,7 +126,7 @@
 		margin-bottom: 0;
 	}
 	.form-label {
-		font-weight: 600;
+		font-weight: var(--strong);
 		color: var(--text);
 	}
 	.form-label-line {
@@ -141,7 +141,7 @@
 	.form-hint {
 		margin: 0;
 		color: var(--text-muted);
-		font-size: var(--text-sm);
+		font-size: var(--muted-size);
 	}
 	.form-error {
 		color: var(--danger);
