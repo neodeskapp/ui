@@ -56,7 +56,7 @@
 </script>
 
 {#if area}
-	<aside class="area-nav">
+	<div class="area-nav">
 		<div class="area-nav-head">
 			<span class="site-name" title={siteName}>{siteName}</span>
 		</div>
@@ -95,7 +95,7 @@
 				<AccountMenu placement="side" />
 			</div>
 		{/if}
-	</aside>
+	</div>
 {/if}
 
 <style>

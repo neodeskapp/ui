@@ -77,6 +77,13 @@ export interface KitHost {
 	 * util/display.ts) win.
 	 */
 	icons?: Readonly<Record<string, string>>;
+	/**
+	 * Relative times and durations in the reader's Formats locale ("vor 2
+	 * Stunden" for German formats in an English console), for a product
+	 * whose server writes them so; by default they are in the console
+	 * language
+	 */
+	wordsInFormatsLocale?: boolean;
 
 	/** The areas, entries and tabs the signed-in person may open */
 	nav(): readonly NavArea[];

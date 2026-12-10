@@ -18,6 +18,7 @@
 
 import { i18n, t } from './i18n.svelte.ts';
 import { formatPrefs } from './prefs.svelte.ts';
+import { host } from '#lib/kit/host.ts';
 import { CURRENCY_CODES, MINOR_DIGITS } from './currencies.ts';
 
 /* ── The reader ─────────────────────────────────────────────────────── */
@@ -115,10 +116,13 @@ export function formatLocale(): string {
  * Locale for natural-language words (relative times, duration units): uses
  * the Formats locale when its language matches the console language, else
  * the console language's default region so an English UI with German Formats
- * writes "2 hours ago" and "32 secs", never "vor 2 Stunden".
+ * writes "2 hours ago" and "32 secs", never "vor 2 Stunden". With
+ * setupKit's wordsInFormatsLocale, the Formats locale always.
  */
 function textLocale(): string {
 	const formats = formatLocale();
+	// A product whose server writes these words in the Formats locale keeps both alike
+	if (host().wordsInFormatsLocale) return formats;
 	const lang = i18n.lang || 'en';
 	if (formats.split('-')[0]?.toLowerCase() === lang.split('-')[0]?.toLowerCase()) {
 		return formats;

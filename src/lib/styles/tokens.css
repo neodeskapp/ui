@@ -212,6 +212,12 @@
 	}
 }
 
+/* The frame draws no bottom bar (one area, a page that takes the whole
+   window, an embedded page): nothing keeps room for it */
+:root[data-no-bottom-nav] {
+	--bottom-nav-h: 0px;
+}
+
 @media (max-width: 767px) {
 	:root {
 		--title-size: 1.5rem; /* 24px, phone page titles */

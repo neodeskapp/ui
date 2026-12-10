@@ -132,6 +132,30 @@ test('the frame: search, account menu, bell and the viewing-as bar', async ({ pa
 	await expect(page).toHaveScreenshot('frame-notifications.png');
 });
 
+test('between phone and desktop the top bar fits: the search field gives way to the buttons', async ({
+	page
+}) => {
+	await page.setViewportSize({ width: 768, height: 900 });
+	await page.goto('/frame/neodesk/support/devices?parts=1');
+	await expect(page.getByRole('heading', { level: 1, name: 'Devices' })).toBeVisible();
+	const over = await page.evaluate(() => {
+		const bar = document.querySelector('.topbar')!.getBoundingClientRect();
+		return [...document.querySelectorAll('.topbar *')]
+			.map((el) => el.getBoundingClientRect())
+			.filter((r) => r.width > 0 && r.right > bar.right + 1).length;
+	});
+	expect(over).toBe(0);
+	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(768);
+});
+
+test('in a Windows contrast theme the chosen row of a choice list has a frame', async ({ page }) => {
+	await page.emulateMedia({ forcedColors: 'active' });
+	await page.goto('/components/kit-checks');
+	const chosen = page.locator('.choice:has(input:checked)').first();
+	await expect(chosen).toBeVisible();
+	expect(await chosen.evaluate((el) => getComputedStyle(el).outlineStyle)).toBe('solid');
+});
+
 test('the start page links every component page', async ({ page }) => {
 	await page.goto('/');
 	for (const s of SECTIONS)
