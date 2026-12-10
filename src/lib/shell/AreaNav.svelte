@@ -56,12 +56,12 @@
 </script>
 
 {#if area}
-	<div class="area-nav">
+	<nav class="area-nav" aria-label={area.text}>
 		<div class="area-nav-head">
 			<span class="site-name" title={siteName}>{siteName}</span>
 		</div>
 
-		<nav class="area-list" aria-label={area.text}>
+		<div class="area-list">
 			{#each area.entries as entry (entry.id)}
 				<a
 					class="nav-entry"
@@ -73,7 +73,7 @@
 					{#if badgeText(area, entry)}<span class="sr-only">, {badgeText(area, entry)}</span>{/if}
 				</a>
 			{/each}
-		</nav>
+		</div>
 
 		{#if foot}<div class="area-nav-note">{@render foot()}</div>{/if}
 
@@ -95,7 +95,7 @@
 				<AccountMenu placement="side" />
 			</div>
 		{/if}
-	</div>
+	</nav>
 {/if}
 
 <style>

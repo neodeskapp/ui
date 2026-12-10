@@ -144,11 +144,15 @@ describe('a page that takes the whole window', () => {
 });
 
 describe('landmarks', () => {
-	test('the rail and the entry list are no unnamed landmarks of their own; their navigations are named', async () => {
+	test('the rail and the entry list are the named navigations, with all their parts inside', async () => {
 		await frame();
 		expect(screen.queryAllByRole('complementary')).toEqual([]);
 		expect(screen.getAllByRole('navigation', { name: 'shell.areas' }).length).toBeGreaterThan(0);
 		expect(screen.getByRole('navigation', { name: 'Admin' })).toBeInTheDocument();
+		// Everything of the rail and the entry list is inside them: the logo, the site's name, the foot
+		const [rail] = screen.getAllByRole('navigation', { name: 'shell.areas' });
+		expect(rail!.querySelector('.rail-brand')).not.toBeNull();
+		expect(screen.getByRole('navigation', { name: 'Admin' }).querySelector('.area-nav-head')).not.toBeNull();
 	});
 });
 
