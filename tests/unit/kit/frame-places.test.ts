@@ -143,6 +143,15 @@ describe('a page that takes the whole window', () => {
 	});
 });
 
+describe('landmarks', () => {
+	test('the rail and the entry list are no unnamed landmarks of their own; their navigations are named', async () => {
+		await frame();
+		expect(screen.queryAllByRole('complementary')).toEqual([]);
+		expect(screen.getAllByRole('navigation', { name: 'shell.areas' }).length).toBeGreaterThan(0);
+		expect(screen.getByRole('navigation', { name: 'Admin' })).toBeInTheDocument();
+	});
+});
+
 describe('the bottom bar on phones', () => {
 	test('one area, or a page that takes the whole window: no bottom bar, and nothing keeps room for it', async () => {
 		const root = document.documentElement;

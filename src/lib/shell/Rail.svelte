@@ -42,7 +42,7 @@
 </script>
 
 {#if areas.length > 1}
-	<aside class="rail">
+	<div class="rail">
 		<a class="rail-brand" href={link(homeHref)} title={appName} aria-label={appName}>
 			{#if ownLogo}<span class="rail-own-logo">{@render ownLogo({ dark: theme.shown === 'dark' })}</span
 				>{:else if logo}<img class="rail-logo" src={logo} alt="" />{/if}
@@ -77,7 +77,7 @@
 			</button>
 			<AccountMenu placement="side" rail />
 		</div>
-	</aside>
+	</div>
 {/if}
 
 <style>
