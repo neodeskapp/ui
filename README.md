@@ -70,7 +70,9 @@ reads.
   the rail). Avatars and status dots stay round.
 - **Fields:** one style for inputs, selects, text areas and search fields, the top bar's search
   included: a 1 px outline in the border colour on the page. A bare `<select>` in a product page gets
-  the same frame and chevron from `base.css`.
+  the same frame and chevron from `base.css`. The chevron is a background image, so a page that styles
+  its select sets `background-color`, not `background`; a page that draws its own arrow sets
+  `appearance: auto` or its own background.
 - **Actions:** one filled primary button per view. Every other action is a text button in the accent
   colour, with a light accent tint on hover. A ghost button, for an action repeated at every row's
   end or in a toolbar, is in ink with a muted icon.
