@@ -217,8 +217,8 @@
 		white-space: nowrap;
 	}
 	.drawer-area[aria-current='true'] {
-		background: var(--np-pressed);
-		color: var(--np-ink);
+		background: var(--rail-current-bg);
+		color: var(--rail-current-ink);
 		font-weight: 600;
 	}
 	.drawer-list {
@@ -242,12 +242,12 @@
 		text-decoration: none;
 	}
 	.drawer-entry[aria-current='page'] {
-		background: var(--np-fill);
-		color: var(--np-ink);
-		font-weight: 600;
+		background: var(--nav-current-bg);
+		color: var(--nav-current-ink);
+		font-weight: var(--nav-current-weight);
 	}
 	.drawer-count {
-		color: var(--np-amber);
+		color: var(--count-ink);
 		font-size: 12px;
 		font-weight: 600;
 		font-variant-numeric: var(--np-numbers);
@@ -259,10 +259,13 @@
 		font-size: 12px;
 	}
 	@media (hover: hover) {
-		.drawer-close:hover,
+		.drawer-close:hover {
+			background: var(--np-hover);
+			color: var(--np-ink);
+		}
 		.drawer-area:not([aria-current='true']):hover,
 		.drawer-entry:not([aria-current='page']):hover {
-			background: var(--np-hover);
+			background: var(--nav-hover-bg);
 			color: var(--np-ink);
 		}
 	}
