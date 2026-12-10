@@ -252,6 +252,8 @@
 	.row-actions {
 		position: relative;
 		z-index: 1;
+		/* The title gives way, the actions keep their size */
+		flex: none;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;

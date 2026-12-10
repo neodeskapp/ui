@@ -42,13 +42,13 @@
 </script>
 
 {#if areas.length > 1}
-	<div class="rail">
+	<nav class="rail" aria-label={t('shell.areas')}>
 		<a class="rail-brand" href={link(homeHref)} title={appName} aria-label={appName}>
 			{#if ownLogo}<span class="rail-own-logo">{@render ownLogo({ dark: theme.shown === 'dark' })}</span
 				>{:else if logo}<img class="rail-logo" src={logo} alt="" />{/if}
 		</a>
 
-		<nav class="rail-areas" aria-label={t('shell.areas')}>
+		<div class="rail-areas">
 			{#each areas as area (area.id)}
 				<a
 					class="rail-item"
@@ -59,7 +59,7 @@
 					<span class="rail-label">{area.text}</span>
 				</a>
 			{/each}
-		</nav>
+		</div>
 
 		<div class="rail-foot">
 			<button
@@ -77,7 +77,7 @@
 			</button>
 			<AccountMenu placement="side" rail />
 		</div>
-	</div>
+	</nav>
 {/if}
 
 <style>

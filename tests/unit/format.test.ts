@@ -298,6 +298,14 @@ describe('relative times', () => {
 		expect(formatRelative('2026-10-01T12:00:00Z', { now })).toBe(formatDate('2026-10-01T12:00:00Z'));
 		expect(formatRelative(null, { now, empty: '' })).toBe('');
 	});
+	test('a relative time in a locale the caller names, for words inside a sentence of the console', () => {
+		// A product that writes these words in the Formats locale, with a German console and English formats
+		setupKit({ storagePrefix: 'acme_', wordsInFormatsLocale: true });
+		setStrings('de', 'ltr', STRINGS);
+		as('en-US');
+		expect(formatRelative('2026-11-09T11:53:00Z', { now, locale: 'de' })).toBe('vor 7 Minuten');
+		expect(formatRelative('2026-11-09T11:53:00Z', { now })).toBe('7 minutes ago');
+	});
 	test('relative times and duration words follow the console language when Formats uses another region', () => {
 		setStrings('en', 'ltr', STRINGS);
 		as('de-DE');

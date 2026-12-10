@@ -3,6 +3,9 @@
   up to a week, with the full date and time in the tooltip and for screen
   readers; older, the date itself. The relative text refreshes once a minute
   (one shared clock, paused while the tab is hidden).
+  relativeLocale: the locale of the relative words, where they belong to
+  text in the console language next to them ("vor 7 Minuten" in a German
+  sentence while the reader's Formats are English).
   relative={false}: the date and time, for expiry or "created on"; kind
   'date' shows the day alone, 'time' the time alone; seconds adds them
   (logs, live views). timeZone: show it in
@@ -20,6 +23,7 @@
 	interface Props {
 		value: unknown;
 		relative?: boolean;
+		relativeLocale?: string;
 		kind?: 'date' | 'dateTime' | 'time';
 		seconds?: boolean;
 		timeZone?: string;
@@ -31,6 +35,7 @@
 	let {
 		value,
 		relative = true,
+		relativeLocale,
 		kind = 'dateTime',
 		seconds = false,
 		timeZone,
@@ -46,7 +51,7 @@
 		!date
 			? ''
 			: relative
-				? formatRelative(date, { empty: '', now: minuteNow() })
+				? formatRelative(date, { empty: '', now: minuteNow(), locale: relativeLocale })
 				: kind === 'date'
 					? formatDate(date, zone)
 					: kind === 'time'

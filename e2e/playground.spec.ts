@@ -156,6 +156,17 @@ test('in a Windows contrast theme the chosen row of a choice list has a frame', 
 	expect(await chosen.evaluate((el) => getComputedStyle(el).outlineStyle)).toBe('solid');
 });
 
+test("in a narrow column a row's actions keep their size and the title gives way", async ({ page }) => {
+	await page.setViewportSize({ width: 360, height: 800 });
+	await page.goto('/components/x-lists');
+	const actions = page.locator('.list-row .row-actions').first();
+	await expect(actions).toBeVisible();
+	const button = actions.getByRole('button').first();
+	const box = await button.boundingBox();
+	expect(box?.width ?? 0).toBeGreaterThanOrEqual(24);
+	expect(await button.evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+});
+
 test('the start page links every component page', async ({ page }) => {
 	await page.goto('/');
 	for (const s of SECTIONS)
