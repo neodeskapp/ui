@@ -146,6 +146,7 @@
 		lSearch: 'Search field',
 		searchDevices: 'Search by number, name or group',
 		lSmallSelect: 'Small select',
+		lBareSelect: "A page's own select",
 		apply: 'Apply',
 		lTextarea: 'Text area',
 		showDeleted: 'Show deleted',
@@ -859,6 +860,11 @@
 				</Field>
 				<Field label={S.lTextarea}>
 					{#snippet children(f)}<Textarea {...f} rows={3} value="pool.ntp.org" />{/snippet}
+				</Field>
+				<Field label={S.lBareSelect}>
+					{#snippet children(f)}<select id={f.id} class="kit-bare-select"
+							><option>Europe/Berlin</option></select
+						>{/snippet}
 				</Field>
 			</div>
 		</section>
