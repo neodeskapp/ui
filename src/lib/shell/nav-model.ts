@@ -18,6 +18,8 @@ export interface NavTab {
 	text: string;
 	/** More words the search finds it by */
 	keywords: string;
+	/** It opens in a new tab, outside the console */
+	external?: boolean;
 }
 
 /** One entry in an area's flat menu list */
@@ -113,6 +115,16 @@ export function findNavMatch(
 
 	if (!best) return { area: null, entry: null, tab: null };
 	return { area: best.area, entry: best.entry, tab: best.tab };
+}
+
+/** The area, entry and tab of an address: setupKit's matchNav, else findNavMatch */
+export function matchHere(
+	nav: readonly NavArea[],
+	path: string,
+	search: { get(name: string): string | null; toString(): string }
+): NavMatch {
+	const own = host().matchNav;
+	return own ? own(nav, path, search) : findNavMatch(nav, path, search);
 }
 
 /** Hide the area rail altogether when the signed-in account has only one area */
@@ -239,7 +251,7 @@ export function searchPages(nav: readonly NavArea[]): SearchPage[] {
 					section: area.text,
 					group: tab.text === entry.text ? '' : entry.text,
 					keywords: [tab.keywords, entry.keywords].filter(Boolean).join(' '),
-					external: false
+					external: !!tab.external
 				});
 			}
 		}

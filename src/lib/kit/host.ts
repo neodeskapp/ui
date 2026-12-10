@@ -14,7 +14,7 @@
  * product's $state keeps the kit in step with it: `nav: () => session.nav`.
  */
 
-import type { NavArea, NavEntry } from '#lib/shell/nav-model.ts';
+import type { NavArea, NavEntry, NavMatch, NavTab } from '#lib/shell/nav-model.ts';
 
 /** The signed-in person, as the account menu and the no-access page show them */
 export interface KitUser {
@@ -33,6 +33,17 @@ export interface HelpLink {
 	href: string;
 	icon: string;
 	label: string;
+}
+
+/** One more item in the account menu, after "Your account" (the label in the console language) */
+export interface AccountItem {
+	id: string;
+	/** A Material Symbols name */
+	icon: string;
+	label: string;
+	/** A console page without the base; or onselect */
+	href?: string;
+	onselect?: () => void;
 }
 
 /** The six accessibility settings (shell/a11y.svelte.ts) as the kit keeps them */
@@ -74,6 +85,29 @@ export interface KitHost {
 	fallbackHref: string;
 	/** A count beside an entry in the entry list; 0 shows none */
 	entryBadge?(area: NavArea, entry: NavEntry): number;
+	/** A count beside a tab in the tab row under a page's title; 0 shows none */
+	tabBadge?(entry: NavEntry, tab: NavTab): number;
+	/**
+	 * What screen readers hear for a count beside an entry or a tab ("3
+	 * waiting"); without it they hear nothing more than the entry's name
+	 */
+	badgeLabel?(item: NavEntry | NavTab, count: number): string;
+	/**
+	 * The area, entry and tab of an address, when the product finds them its
+	 * own way (old addresses that redirect, tabs named by a query); without
+	 * it the longest matching address wins (findNavMatch)
+	 */
+	matchNav?(
+		nav: readonly NavArea[],
+		path: string,
+		search: { get(name: string): string | null; toString(): string }
+	): NavMatch;
+	/**
+	 * A key that an element of the page takes for itself (a remote screen
+	 * that passes every key on): the frame's shortcuts and Help's Escape
+	 * leave it alone
+	 */
+	ownsKey?(e: KeyboardEvent): boolean;
 
 	/** The signed-in person; null before sign-in */
 	user(): KitUser | null;
@@ -83,6 +117,8 @@ export interface KitHost {
 	isOwner(): boolean;
 	/** The account page the account menu opens, without the base */
 	accountHref: string;
+	/** More items of the account menu, after the account page */
+	accountItems?(): readonly AccountItem[];
 
 	/** The address of a person's picture */
 	avatarUrl(id: string, version: string): string;

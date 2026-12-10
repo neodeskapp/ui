@@ -3,7 +3,7 @@
   name), and a menu with one row per notification: its icon, what
   happened, more about it and its age, as the product's feed has them. Unread
   rows have an accent rule on the start side. "Mark all read" in the
-  head.
+  head, the feed's links to its full lists in the foot.
 
   Keys: Enter, Space or ArrowDown on the bell opens it on the first row,
   ArrowUp on the last item; arrows, Home and End move; Escape closes and
@@ -41,6 +41,8 @@
 		load(): Promise<void>;
 		markRead(id: string): Promise<void>;
 		markAllRead(): Promise<void>;
+		/** Links to the full lists, in the menu's foot (labels in the console language) */
+		readonly links?: readonly { href: string; label: string }[];
 	}
 </script>
 
@@ -219,6 +221,13 @@
 				</ul>
 			{/if}
 		</div>
+		{#if feed.links?.length}
+			<div class="notif-foot">
+				{#each feed.links as l (l.href)}
+					<a class="notif-link" href={link(safeLink(l.href))} role="menuitem" tabindex="-1">{l.label}</a>
+				{/each}
+			</div>
+		{/if}
 	</Menu>
 </span>
 
@@ -260,6 +269,15 @@
 	}
 	.notif-title {
 		font-weight: 600;
+	}
+	.notif-foot {
+		display: flex;
+		flex: none;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-1) var(--space-3);
+		padding: var(--space-1) var(--space-3);
+		border-top: 1px solid var(--rule);
 	}
 	.notif-link {
 		display: inline-flex;

@@ -28,6 +28,8 @@ export interface SearchRecord {
 	href: string;
 	/** A Material Symbols name */
 	icon: string;
+	/** A value to read exactly before the second line (a device's ID), in monospace */
+	code?: string;
 }
 
 /** A setting the product's settings pages hold */
@@ -62,6 +64,8 @@ export interface SearchResult {
 	/** A setting's element id, or an action's id */
 	id?: string;
 	icon?: string;
+	/** A record's value to read exactly (SearchRecord.code) */
+	code?: string;
 }
 
 /** Lower case without accents, so "Geräte" matches "gerate" */
@@ -162,7 +166,8 @@ export function searchGrouped(query: string, data: SearchData): SearchOutcome {
 			sub: r.sub,
 			href: safeLink(r.href),
 			external: false,
-			icon: r.icon
+			icon: r.icon,
+			...(r.code ? { code: r.code } : {})
 		});
 
 	return { results: out, totals };

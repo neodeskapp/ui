@@ -3,9 +3,11 @@
   where PhoneNavSheet opens from the top bar). No collapsible groups, no
   chevrons, no "show more" and no entry icons. When the account has only
   one area (no far-left rail), Help and the Account menu sit at the bottom
-  of this column so single-area users keep full access to them.
+  of this column so single-area users keep full access to them. `foot`:
+  the product's line at the bottom of the column (an attribution).
 -->
 <script lang="ts">
+	import type { Snippet } from 'svelte';
 	import { formatNumber } from '#lib/i18n/format.ts';
 	import { t } from '#lib/i18n/i18n.svelte.ts';
 	import { host } from '#lib/kit/host.ts';
@@ -22,6 +24,7 @@
 		helpId: string;
 		helpButton?: HTMLButtonElement | null;
 		onhelp: () => void;
+		foot?: Snippet;
 	}
 
 	let {
@@ -31,15 +34,24 @@
 		helpOpen,
 		helpId,
 		helpButton = $bindable(null),
-		onhelp
+		onhelp,
+		foot
 	}: Props = $props();
 
 	const siteName = $derived(host().serverName() || host().appName());
 
 	/** setupKit's entryBadge: a count beside the entry, none for 0 */
+	function count(a: NavArea, entry: NavEntry): number {
+		return host().entryBadge?.(a, entry) ?? 0;
+	}
 	function badge(a: NavArea, entry: NavEntry): string | undefined {
-		const n = host().entryBadge?.(a, entry) ?? 0;
+		const n = count(a, entry);
 		return n > 0 ? formatNumber(n) : undefined;
+	}
+	/** What screen readers hear for the count (setupKit's badgeLabel), '' for nothing */
+	function badgeText(a: NavArea, entry: NavEntry): string {
+		const n = count(a, entry);
+		return n > 0 ? (host().badgeLabel?.(entry, n) ?? '') : '';
 	}
 </script>
 
@@ -58,9 +70,12 @@
 					data-badge={badge(area, entry)}
 				>
 					<span class="nav-entry-label">{entry.text}</span>
+					{#if badgeText(area, entry)}<span class="sr-only">, {badgeText(area, entry)}</span>{/if}
 				</a>
 			{/each}
 		</nav>
+
+		{#if foot}<div class="area-nav-note">{@render foot()}</div>{/if}
 
 		{#if !showRail}
 			<div class="area-nav-foot">
@@ -162,6 +177,12 @@
 			outline: 2px solid Highlight;
 			outline-offset: -2px;
 		}
+	}
+	.area-nav-note {
+		flex: none;
+		padding: 10px 18px 14px;
+		color: var(--np-ink-3);
+		font-size: 12px;
 	}
 	.area-nav-foot {
 		display: flex;

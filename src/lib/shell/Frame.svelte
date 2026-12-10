@@ -17,6 +17,17 @@
         {#snippet banner()}<ViewingAs />{/snippet}
         {@render children()}
     </Frame>
+
+  Places for the product's own parts, each optional: `actions` (buttons
+  at the end of the top bars), `strip` (a row under the top bar), `top`
+  (the start of <main>, before the page), `help` (the top of Help),
+  `navFoot` (a line under the entry list), `logo` (a logo that is not one
+  picture) and `hosts` (layers of its own, after the dialogs and toasts).
+
+  `focus`: the page takes the whole window (a remote screen). The rail and
+  the entry list give way to a drawer from the top bar's menu button, the
+  page has no padding and the frame is exactly the window high. With
+  `immersive` the top bars go too, while the page fills the screen.
 -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
@@ -34,6 +45,7 @@
 	import { openLayers } from '#lib/ui/layers.ts';
 	import { closePopups } from '#lib/ui/popups.svelte.ts';
 	import AreaNav from './AreaNav.svelte';
+	import NavDrawer from './NavDrawer.svelte';
 	import HelpPanel from './HelpPanel.svelte';
 	import IdleWarning, { type IdleGuard } from './IdleWarning.svelte';
 	import type { NotificationFeed } from './NotificationsMenu.svelte';
@@ -43,7 +55,7 @@
 	import Rail from './Rail.svelte';
 	import SearchDialog, { type SearchSources } from './SearchDialog.svelte';
 	import Topbar from './Topbar.svelte';
-	import { activeAreaFor, findNavMatch, hasRail } from './nav-model.ts';
+	import { activeAreaFor, defaultHref, hasRail, matchHere } from './nav-model.ts';
 	import { embedded, pageInfo } from './page.svelte.ts';
 	import { isSearchShortcut } from './search.ts';
 
@@ -59,12 +71,47 @@
 		idle?: { guard: IdleGuard; onstay: () => void; ondismiss: () => void };
 		/** The document title for a page name ('' when the page has none); default "<page> - <app name>" */
 		title?: (pageName: string) => string;
+		/** Buttons at the end of the top bars; compact on phones (icons only) */
+		actions?: Snippet<[{ compact: boolean }]>;
+		/** A row under the top bar */
+		strip?: Snippet;
+		/** The start of <main>, before the page */
+		top?: Snippet;
+		/** The product's part at the top of Help; close() closes the panel */
+		help?: Snippet<[{ close: () => void }]>;
+		/** A line under the entry list (and in the drawer) */
+		navFoot?: Snippet;
+		/** The logo, when it is not setupKit's railLogo picture */
+		logo?: Snippet<[{ dark: boolean }]>;
+		/** Layers of the product's own, after the dialogs and toasts */
+		hosts?: Snippet;
+		/** The page takes the whole window: no rail and no entry list (a drawer instead), no padding */
+		focus?: boolean;
+		/** With focus: no top bars either */
+		immersive?: boolean;
 	}
 
-	let { children, banner, search = {}, notifications, idle, title }: Props = $props();
+	let {
+		children,
+		banner,
+		search = {},
+		notifications,
+		idle,
+		title,
+		actions,
+		strip,
+		top,
+		help,
+		navFoot,
+		logo,
+		hosts,
+		focus = false,
+		immersive = false
+	}: Props = $props();
 
 	const uid = $props.id();
 	const sheetId = `${uid}-sheet`;
+	const drawerId = `${uid}-drawer`;
 	const helpId = `${uid}-help`;
 	const PHONE_QUERY = '(max-width: 767px)';
 	const COMPACT_QUERY = '(max-width: 1099px)';
@@ -72,16 +119,18 @@
 	let phone = $state(typeof window !== 'undefined' && window.matchMedia(PHONE_QUERY).matches);
 	let compact = $state(typeof window !== 'undefined' && window.matchMedia(COMPACT_QUERY).matches);
 	let sheetOpen = $state(false);
+	let drawerOpen = $state(false);
 	let helpOpen = $state(false);
 	let searchOpen = $state(false);
 	let main = $state<HTMLElement | null>(null);
 	let railHelpBtn = $state<HTMLButtonElement | null>(null);
 	let areaHelpBtn = $state<HTMLButtonElement | null>(null);
+	let topHelpBtn = $state<HTMLButtonElement | null>(null);
 
 	const nav = $derived(host().nav());
-	const match = $derived(findNavMatch(nav, appPath(page.url.pathname), page.url.searchParams));
+	const match = $derived(matchHere(nav, appPath(page.url.pathname), page.url.searchParams));
 	const showRail = $derived(hasRail(nav));
-	const helpButton = $derived(showRail ? railHelpBtn : areaHelpBtn);
+	const helpButton = $derived(focus ? topHelpBtn : showRail ? railHelpBtn : areaHelpBtn);
 	const shownArea = $derived(activeAreaFor(nav, match));
 	const currentLabel = $derived(match.entry?.text || pageInfo.title || shownArea?.text || '');
 	const pageName = $derived(pageInfo.title || match.tab?.text || match.entry?.text || '');
@@ -94,6 +143,9 @@
 	$effect(() => {
 		if (!phone) sheetOpen = false;
 	});
+	$effect(() => {
+		if (!focus) drawerOpen = false;
+	});
 
 	beforeNavigate(({ from, to }) => {
 		if (to && from && to.url.pathname !== from.url.pathname) pageInfo.title = null;
@@ -103,6 +155,7 @@
 		closeDialogs();
 		closePopups();
 		sheetOpen = false;
+		drawerOpen = false;
 		if (type === 'enter' || !from || !to || from.url.pathname === to.url.pathname) return;
 		void tick().then(() => {
 			// A sheet or dialog the new page opened keeps the focus
@@ -129,7 +182,7 @@
 	});
 
 	function onkeydown(e: KeyboardEvent) {
-		if (embedded || !isSearchShortcut(e)) return;
+		if (embedded || !isSearchShortcut(e) || host().ownsKey?.(e)) return;
 		e.preventDefault();
 		searchOpen = true;
 	}
@@ -145,8 +198,8 @@
 {:else}
 	<SkipLink />
 	{@render banner?.()}
-	<div class={['shell', !showRail && 'single-area']}>
-		{#if showRail}
+	<div class={['shell', !showRail && 'single-area', focus && 'is-focus']}>
+		{#if showRail && !focus}
 			<Rail
 				areas={nav}
 				activeAreaId={match.area?.id ?? null}
@@ -154,40 +207,83 @@
 				{helpId}
 				bind:helpButton={railHelpBtn}
 				onhelp={() => (helpOpen = !helpOpen)}
+				{logo}
 			/>
 		{/if}
-		<AreaNav
-			area={shownArea}
-			activeEntryId={match.entry?.id ?? null}
-			{showRail}
-			{helpOpen}
-			{helpId}
-			bind:helpButton={areaHelpBtn}
-			onhelp={() => (helpOpen = !helpOpen)}
-		/>
-		<div class="shell-main">
-			<Topbar onsearch={() => (searchOpen = true)} {notifications} />
-			<PhoneTopbar
-				{currentLabel}
-				hasSheet={!!shownArea && shownArea.entries.length > 0}
-				{sheetOpen}
-				{sheetId}
-				onopenSheet={() => (sheetOpen = true)}
-				onsearch={() => (searchOpen = true)}
-				{notifications}
+		{#if !focus}
+			<AreaNav
+				area={shownArea}
+				activeEntryId={match.entry?.id ?? null}
+				{showRail}
+				{helpOpen}
+				{helpId}
+				bind:helpButton={areaHelpBtn}
+				onhelp={() => (helpOpen = !helpOpen)}
+				foot={navFoot}
 			/>
+		{/if}
+		<div class="shell-main">
+			{#if !immersive}
+				<Topbar
+					onsearch={() => (searchOpen = true)}
+					{notifications}
+					{actions}
+					menu={focus
+						? {
+								open: drawerOpen,
+								id: drawerId,
+								onclick: () => (drawerOpen = !drawerOpen),
+								home: defaultHref(nav)
+							}
+						: undefined}
+					{logo}
+					{helpOpen}
+					{helpId}
+					bind:helpButton={topHelpBtn}
+					onhelp={() => (helpOpen = !helpOpen)}
+				/>
+				<PhoneTopbar
+					{currentLabel}
+					hasSheet={!!shownArea && shownArea.entries.length > 0}
+					{sheetOpen}
+					{sheetId}
+					onopenSheet={() => (sheetOpen = true)}
+					onsearch={() => (searchOpen = true)}
+					{notifications}
+					{actions}
+				/>
+				{@render strip?.()}
+			{/if}
 			<div class="shell-body">
-				<main bind:this={main} id="main-content" class="main-content" tabindex="-1">
+				<main bind:this={main} id="main-content" class={['main-content', focus && 'is-focus']} tabindex="-1">
+					{@render top?.()}
 					{#if liveUpdates.paused && liveUpdates.active > 0 && liveUpdates.lines === 0}<LiveStatus
 							fallback
 						/>{/if}
 					{@render children()}
 				</main>
-				<HelpPanel bind:open={helpOpen} docked={!compact} id={helpId} opener={helpButton} />
+				<HelpPanel
+					bind:open={helpOpen}
+					docked={!compact && !focus}
+					id={helpId}
+					opener={helpButton}
+					own={help}
+				/>
 			</div>
 		</div>
-		<PhoneBottomRail areas={nav} activeAreaId={match.area?.id ?? null} />
+		{#if !focus}<PhoneBottomRail areas={nav} activeAreaId={match.area?.id ?? null} />{/if}
 	</div>
+	{#if focus}
+		<NavDrawer
+			bind:open={drawerOpen}
+			id={drawerId}
+			areas={nav}
+			area={shownArea}
+			activeAreaId={match.area?.id ?? null}
+			activeEntryId={match.entry?.id ?? null}
+			foot={navFoot}
+		/>
+	{/if}
 	<PhoneNavSheet
 		bind:open={sheetOpen}
 		id={sheetId}
@@ -200,6 +296,7 @@
 {#if idle}<IdleWarning {...idle} />{/if}
 <DialogHost />
 <ToastHost />
+{@render hosts?.()}
 
 <style>
 	.shell {
@@ -231,6 +328,19 @@
 	.main-content :global(h1[tabindex='-1']:focus) {
 		outline: none;
 	}
+	/* A page that takes the whole window: exactly the window high, no padding */
+	.shell.is-focus {
+		height: calc(100vh - var(--viewing-banner-h, 0px));
+		height: calc(100dvh - var(--viewing-banner-h, 0px));
+		overflow: hidden;
+	}
+	.main-content.is-focus {
+		display: flex;
+		flex-direction: column;
+		min-height: 0;
+		padding: 0;
+		overflow: hidden;
+	}
 	.main-content.is-embedded {
 		display: block;
 		padding: var(--space-4);
@@ -246,6 +356,10 @@
 		}
 		.shell.single-area .main-content {
 			padding-bottom: 32px;
+		}
+		.main-content.is-focus,
+		.shell.single-area .main-content.is-focus {
+			padding: 0;
 		}
 	}
 </style>
