@@ -6,6 +6,8 @@
  * (its own matching, tab counts, tabs that open outside, more account
  * menu items, keys an element takes for itself).
  */
+import fs from 'node:fs';
+import path from 'node:path';
 import { cleanup, render, screen, within } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { createRawSnippet } from 'svelte';
@@ -138,6 +140,28 @@ describe('a page that takes the whole window', () => {
 		expect(view.container.querySelector('.phone-topbar')).toBeNull();
 		expect(view.container.querySelector('.p-strip')).toBeNull();
 		expect(screen.getByRole('heading', { name: 'People page' })).toBeInTheDocument();
+	});
+});
+
+describe('the bottom bar on phones', () => {
+	test('one area, or a page that takes the whole window: no bottom bar, and nothing keeps room for it', async () => {
+		const root = document.documentElement;
+		const many = await frame();
+		expect(root.hasAttribute('data-no-bottom-nav')).toBe(false);
+		many.unmount();
+		sample.nav = [owner[0]!];
+		const one = await frame();
+		expect(root.hasAttribute('data-no-bottom-nav')).toBe(true);
+		one.unmount();
+		expect(root.hasAttribute('data-no-bottom-nav')).toBe(false);
+		sample.nav = owner;
+		await frame({ focus: true });
+		expect(root.hasAttribute('data-no-bottom-nav')).toBe(true);
+	});
+
+	test('the token is 0 then', () => {
+		const css = fs.readFileSync(path.resolve(__dirname, '../../../src/lib/styles/tokens.css'), 'utf8');
+		expect(css).toMatch(/:root\[data-no-bottom-nav\]\s*\{\s*--bottom-nav-h:\s*0px;/);
 	});
 });
 

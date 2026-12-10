@@ -146,6 +146,14 @@
 	$effect(() => {
 		if (!focus) drawerOpen = false;
 	});
+	// Without the bottom bar on phones (one area, a whole-window page, an
+	// embedded page) it takes no room: --bottom-nav-h is 0 for the save
+	// bars, a page that runs to the screen's edge and the scroll padding
+	$effect(() => {
+		const off = embedded || focus || !showRail;
+		document.documentElement.toggleAttribute('data-no-bottom-nav', off);
+		return () => document.documentElement.removeAttribute('data-no-bottom-nav');
+	});
 
 	beforeNavigate(({ from, to }) => {
 		if (to && from && to.url.pathname !== from.url.pathname) pageInfo.title = null;
