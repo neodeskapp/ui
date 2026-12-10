@@ -1,16 +1,14 @@
 version: 2
 updates:
-  # Keep the versions equal to the products' (web-ui/package.json in NeoDesk
-  # and NeoPBX): a bump here goes into both products in the same week
+  # No version updates for npm: the kit's versions follow the products'
+  # (web-ui/package.json in NeoDesk and NeoPBX), whose own Dependabot bumps
+  # them; a kit pull request then sets the same versions here. Security
+  # updates still come, they don't use this limit.
   - package-ecosystem: 'npm'
     directory: '/'
     schedule:
       interval: 'weekly'
-    open-pull-requests-limit: 3
-    groups:
-      npm:
-        patterns:
-          - '*'
+    open-pull-requests-limit: 0
 
   # The workflows pin actions by commit; this keeps the pins fresh
   - package-ecosystem: 'github-actions'
