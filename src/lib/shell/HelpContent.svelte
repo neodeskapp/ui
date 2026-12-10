@@ -133,7 +133,7 @@
 	.shortcuts kbd {
 		padding: 0 var(--space-1);
 		border: 1px solid var(--rule);
-		border-radius: var(--radius-sm);
+		border-radius: var(--radius);
 		font-family: var(--font);
 		font-size: var(--text-sm);
 	}

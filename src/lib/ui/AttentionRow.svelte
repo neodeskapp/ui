@@ -79,7 +79,7 @@
 	}
 	.attention-title {
 		color: var(--text);
-		font-weight: 600;
+		font-weight: var(--strong);
 	}
 	.attention-detail {
 		color: var(--text-muted);

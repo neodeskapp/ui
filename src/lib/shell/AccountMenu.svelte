@@ -243,7 +243,7 @@
 	}
 	.account-name {
 		overflow: hidden;
-		font-weight: 600;
+		font-weight: var(--strong);
 		text-overflow: ellipsis;
 		white-space: nowrap;
 	}

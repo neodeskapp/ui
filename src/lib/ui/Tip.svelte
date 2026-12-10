@@ -85,10 +85,9 @@
 		width: max-content;
 		max-width: min(320px, 80vw);
 		padding: var(--space-1) var(--space-2);
-		border: 1px solid var(--rule);
-		border-radius: var(--radius-sm);
+		border: 1px solid var(--float-line);
+		border-radius: var(--float-radius);
 		background: var(--bg-float);
-		box-shadow: var(--shadow-float);
 		color: var(--text);
 		font-size: var(--text-sm);
 		font-weight: 400;

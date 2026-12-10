@@ -52,7 +52,7 @@
 			min-height: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px));
 			padding: 0 8px calc(4px + env(safe-area-inset-bottom, 0px));
 			border-top: 1px solid var(--rail-line);
-			background: var(--rail-bg);
+			background: var(--topbar-bg);
 		}
 		.phone-bottom-rail.is-inline {
 			position: relative;

@@ -214,9 +214,8 @@
 		flex-direction: column;
 		width: min(560px, 100vw);
 		max-width: 100%;
-		border-inline-start: 1px solid var(--rule);
+		border-inline-start: 1px solid var(--float-line);
 		background: var(--bg-float);
-		box-shadow: var(--float-shadow);
 		color: var(--text);
 		text-align: start;
 		transform: none;
@@ -323,7 +322,6 @@
 		.sheet.is-wide {
 			width: 100%;
 			border-inline-start: 0;
-			box-shadow: none;
 		}
 		.sheet > :global(.sheet-header) {
 			padding-top: calc(var(--space-4) + env(safe-area-inset-top, 0px));

@@ -60,11 +60,12 @@ export function tonePrefix(type: ToastType): string {
 	return '';
 }
 
-/** What a screen reader hears for a toast */
+/** What a screen reader hears for a toast: the tone in words first, unless the title is that word */
 export function spokenText({ type, title, message }: Pick<ToastItem, 'type' | 'title' | 'message'>): string {
 	const prefix = tonePrefix(type);
 	const body = title ? `${title}. ${message}` : message;
-	return prefix ? `${prefix}: ${body}` : body;
+	const said = !!title && title.trim().toLocaleLowerCase() === prefix.toLocaleLowerCase();
+	return prefix && !said ? `${prefix}: ${body}` : body;
 }
 
 class Toasts {

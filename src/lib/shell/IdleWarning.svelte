@@ -163,10 +163,9 @@
 		width: max-content;
 		max-width: calc(100vw - 2 * var(--space-4));
 		padding: var(--space-3) var(--space-4);
-		border: 1px solid var(--rule);
-		border-radius: var(--radius);
+		border: 1px solid var(--float-line);
+		border-radius: var(--float-radius);
 		background: var(--bg-float);
-		box-shadow: var(--shadow-float);
 		color: var(--text);
 		transform: translateX(-50%);
 	}

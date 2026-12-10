@@ -330,7 +330,6 @@
 		margin: 0;
 		color: var(--danger);
 		font-size: var(--text-sm);
-		font-weight: 600;
 	}
 	.setting-extra {
 		grid-column: 1 / -1;
@@ -383,7 +382,7 @@
 	}
 	.setting-changed {
 		color: var(--text);
-		font-weight: 600;
+		font-weight: var(--strong);
 	}
 	/* Two columns once the group's rows are wide enough: name and help on
 	   the left, the control in a fixed column on the right */

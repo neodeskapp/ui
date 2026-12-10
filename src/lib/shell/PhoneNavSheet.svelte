@@ -120,9 +120,9 @@
 		flex-direction: column;
 		max-height: 84dvh;
 		padding-bottom: env(safe-area-inset-bottom, 0px);
+		border-top: 1px solid var(--float-line);
 		border-radius: var(--sheet-top-radius) var(--sheet-top-radius) 0 0;
 		background: var(--np-raised);
-		box-shadow: var(--np-shadow);
 		color: var(--np-ink);
 	}
 	.sheet-grabber {

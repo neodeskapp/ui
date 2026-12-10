@@ -129,7 +129,7 @@
 		cursor: pointer;
 	}
 	.choice-title {
-		font-weight: 600;
+		font-weight: var(--strong);
 	}
 	.choice-desc {
 		grid-column: 2;

@@ -1,5 +1,5 @@
 <!--
-  A native select. options: { value, label,
+  A native select, in the field frame of base.css. options: { value, label,
   disabled? }; the bound value keeps the option's type (a number stays a
   number). Inside a Field: <Select {...f} {options} bind:value={...} />.
   small: next to small buttons in a dense row (a page size, a sort).
@@ -54,17 +54,10 @@
 </select>
 
 <style>
+	/* The frame, the chevron and the disabled and invalid looks come from
+	   base.css, which gives a bare <select> in a page the same */
 	.form-select {
 		width: 100%;
-		min-height: var(--control-h);
-		padding: 0 var(--control-pad-x-sm);
-		border: 0 solid var(--field-line);
-		border-width: var(--field-bw);
-		border-radius: var(--field-radius);
-		background: var(--field-bg);
-		color: var(--text);
-		font: inherit;
-		line-height: var(--control-leading);
 	}
 	.form-select.is-small {
 		min-height: var(--control-h-sm);
@@ -73,13 +66,6 @@
 	.form-select:focus {
 		outline: var(--focus-ring);
 		outline-offset: var(--focus-offset);
-	}
-	.form-select:disabled {
-		background: var(--field-off-bg);
-		color: var(--text-muted);
-	}
-	.form-select[aria-invalid='true'] {
-		border-color: var(--danger);
 	}
 	.is-short {
 		max-width: 12ch;

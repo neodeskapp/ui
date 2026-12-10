@@ -155,9 +155,8 @@
 		display: flex;
 		flex-direction: column;
 		width: min(300px, calc(100vw - 48px));
-		border-inline-end: 1px solid var(--np-line);
+		border-inline-end: 1px solid var(--float-line);
 		background: var(--np-raised);
-		box-shadow: var(--np-shadow);
 		color: var(--np-ink);
 	}
 	.drawer-head {

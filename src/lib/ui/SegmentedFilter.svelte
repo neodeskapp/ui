@@ -42,7 +42,8 @@
 </div>
 
 <style>
-	/* One line of text buttons; the chosen one is filled. Where it doesn't
+	/* One line of text buttons; the chosen one is underlined in ink, like the
+	   open tab, and hover only darkens the ink. Where it doesn't
 	   fit, it scrolls sideways. The padding keeps the focus ring inside the
 	   scrolling box, the margin takes it back. */
 	.segmented {
@@ -79,7 +80,6 @@
 			color var(--motion);
 	}
 	.filter-btn:hover {
-		background: var(--hover);
 		color: var(--text);
 	}
 	.filter-btn[aria-pressed='true'] {

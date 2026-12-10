@@ -1,8 +1,9 @@
 <!--
   Button. One primary per view, filled; everything else is a text button
-  without a frame (design/console/README.md, "Flat").
-  variant: secondary (default, a text button in ink), primary (filled),
-  ghost (a text button with a muted icon, for toolbars and row ends),
+  without a frame, in the accent colour so it reads as an action.
+  variant: secondary (default, a text button in the accent colour), primary
+  (filled), ghost (a quiet text button in ink with a muted icon, for an
+  action repeated on every row's end and for toolbars),
   danger (filled, a dialog's answer), danger-quiet (a destructive action on
   the page, a text button in red), link (an action inside running text). size: default or sm. With href it renders a link
   that looks like a button; `download` marks a link to a file (true, or the
@@ -197,11 +198,14 @@
 	.btn-ghost.btn-sm {
 		gap: var(--space-1);
 	}
-	.btn-ghost {
+	.btn-ghost,
+	.btn-ghost:hover {
 		border-color: transparent;
-		background: transparent;
 		color: var(--text);
 		text-decoration: none;
+	}
+	.btn-ghost {
+		background: transparent;
 	}
 	.btn-ghost :global(.material-icons) {
 		color: var(--text-muted);

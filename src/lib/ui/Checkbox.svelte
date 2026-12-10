@@ -109,7 +109,7 @@
 		margin-top: 2px;
 	}
 	.check-field .check-label {
-		font-weight: 600;
+		font-weight: var(--strong);
 	}
 	.form-hint,
 	.field-effect {

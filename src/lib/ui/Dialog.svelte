@@ -181,7 +181,6 @@
 		border: 1px solid var(--float-line);
 		border-radius: var(--float-radius);
 		background: var(--bg-float);
-		box-shadow: var(--float-shadow);
 		color: var(--text);
 		text-align: start;
 	}

@@ -385,10 +385,9 @@
 		width: min(560px, 100%);
 		max-height: calc(100dvh - 120px);
 		overflow: hidden;
-		border: 1px solid var(--np-line-strong);
-		border-radius: calc(var(--shell-radius) + 4px);
+		border: 1px solid var(--float-line);
+		border-radius: var(--float-radius);
 		background: var(--np-raised);
-		box-shadow: var(--np-shadow);
 		color: var(--text);
 		text-align: start;
 	}
@@ -489,7 +488,7 @@
 		padding: 10px 10px 4px;
 		color: var(--text-muted);
 		font-size: 12px;
-		font-weight: 600;
+		font-weight: var(--strong);
 	}
 	.search-group-count {
 		font-weight: 400;

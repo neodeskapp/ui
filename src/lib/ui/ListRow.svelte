@@ -204,7 +204,7 @@
 	/* A count that leads a row: "3  Enrollment requests" */
 	.row-count {
 		min-width: 2ch;
-		font-weight: 700;
+		font-weight: 600;
 		font-variant-numeric: tabular-nums;
 		text-align: end;
 	}
