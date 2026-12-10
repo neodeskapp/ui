@@ -1,0 +1,15 @@
+# Gitleaks: the default rules. The kit holds no secrets; a match is a
+# mistake to take out before the merge.
+
+title = "Neo UI Gitleaks Config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+  description = "Files that hold no secrets but look like it"
+  paths = [
+    '''\.github/gitleaks\.toml$''',
+    '''.*package-lock\.json$''',
+    '''node_modules/''',
+  ]

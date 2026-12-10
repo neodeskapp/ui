@@ -1,0 +1,90 @@
+# The checks of the kit in one workflow: secrets, lint, types, the unit
+# tests, the playground build and the playground in a browser (axe and a
+# screenshot of every component page).
+#
+# A pull request runs them, and so does a push to main (a product's bump
+# points at main). "CI passed" is the one check that sums the run up. A
+# merge waits for it.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  # By hand on any branch: gh workflow run ci.yml --ref <branch>
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to the same pull request replaces a run that is still going
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: secrets
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # Change both together: the SHA-256 of the linux_x64 tarball is in
+      # gitleaks_<version>_checksums.txt of the release.
+      GITLEAKS_VERSION: 8.24.3
+      GITLEAKS_SHA256: 9991e0b2903da4c8f6122b5c3186448b927a5da4deef1fe45271c3793f4ee29c
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 1
+
+      - name: Install Gitleaks
+        run: |
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" -o "$RUNNER_TEMP/gitleaks.tar.gz"
+          echo "${GITLEAKS_SHA256}  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
+          sudo install -m 0755 "$RUNNER_TEMP/gitleaks" /usr/local/bin/gitleaks
+          gitleaks version
+
+      - name: Look for secrets in the files
+        run: gitleaks detect --source . --no-git --redact --config .github/gitleaks.toml --exit-code 1
+
+  web:
+    name: lint, types, unit tests, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - name: Install
+        run: npx -y npm@11.6.2 ci --no-audit --no-fund
+      - name: Lint
+        run: npm run lint
+      - name: Known vulnerabilities
+        run: npx -y npm@11.6.2 audit --audit-level=high
+      - name: Types
+        run: npm run check
+      - name: Unit tests
+        run: npm test
+      - name: Playground build
+        run: npm run build
+
+  passed:
+    needs: [checks, web]
+    if: always()
+    name: CI passed
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Sum up the parts
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Results: $RESULTS"
+          case " $RESULTS " in
+            *" failure "*|*" cancelled "*) exit 1 ;;
+          esac

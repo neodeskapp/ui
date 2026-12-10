@@ -1,6 +1,95 @@
 # Neo UI
 
-The web UI that NeoDesk and NeoPBX share: design tokens, components and the console shell
-(rail, entry list, tabs, phone layout).
+The web UI that NeoDesk and NeoPBX share: the design tokens and base styles, the components, the
+i18n runtime with the date and number formats, and the console frame (rail, entry list, entry tabs,
+top bar, the phone layout with its bottom rail and entry sheet, account menu, language menu, Help,
+accessibility panel, search, notifications, idle warning, the "viewing as" bar and the no-access
+page).
 
-Licensed under AGPL-3.0.
+It started as NeoPBX's console code at neodeskapp/neopbx commit
+`4e518e10a40b01b6f0b03224931ae53c2b206a87` (10 December 2026), which NeoPBX had copied from NeoDesk
+five days before. Licensed under AGPL-3.0.
+
+## How a product uses it
+
+A product loads this repository as a git submodule at `web-ui/kit`, pinned to a commit, and compiles
+the source with its own Svelte, SvelteKit and Vite. There is no npm package and no build step here.
+
+1. **Imports.** The product's `web-ui/package.json` sends its `#lib/...` paths for kit files into the
+   submodule. Folders that are all kit take a pattern, single files an entry of their own:
+
+   ```json
+   "imports": {
+   	"#kit/*": "./kit/src/lib/*",
+   	"#lib/ui/*": "./kit/src/lib/ui/*",
+   	"#lib/styles/*": "./kit/src/lib/styles/*",
+   	"#lib/shell/Frame.svelte": "./kit/src/lib/shell/Frame.svelte",
+   	"#lib": "./src/lib/index.ts",
+   	"#lib/*": "./src/lib/*"
+   }
+   ```
+
+   A kit file's own `#lib/...` imports resolve through this repository's `package.json`, so they
+   always land in the kit. The kit's packages (`peerDependencies` here) come from the product's
+   `node_modules`, so there is one Svelte in the build. Never run `npm install` inside the submodule
+   of a product.
+
+2. **Setup.** Before anything draws, the product calls `setupKit` from `#kit/kit/host.ts` once with
+   its data and callbacks: the storage prefix, its name, the navigation, the signed-in person, what
+   they may change, picture addresses, how to load strings, save a language, a theme and the
+   accessibility settings, sign out, and how to read its API errors. `src/lib/kit/host.ts` lists
+   each one.
+
+3. **The frame.** The product's console layout renders `shell/Frame.svelte` around its pages and
+   hands it what only it knows: `search` (settings, actions, a function that finds records),
+   `notifications` (a feed), `idle` (its session guard), `banner` (bars above the frame) and
+   `title`.
+
+4. **Brand.** `styles/tokens.css` holds semantic tokens. The product sets the values in
+   `src/lib/kit/brand.ts` (fonts and chart series) in a stylesheet of its own, loaded after
+   `tokens.css` and before `base.css`, together with its `@font-face` rules. The product serves the
+   fonts, the icon font (`/fonts/MaterialSymbolsOutlined.woff2`) and the language flags
+   (`/img/flags/<code>.svg`).
+
+5. **Strings.** The kit names keys like `common.close`; `src/lib/kit/strings.json` lists every key
+   it uses with the English text. Translations stay in the product's language files, and a test in
+   the product fails when one of these keys is missing in a language.
+
+## Change a component
+
+1. Work in a branch of this repository: `npm ci`, then `npm run dev` opens the playground on port
+   5180 with every component in every state, in light and dark, with NeoDesk's and NeoPBX's
+   colours.
+2. Change the component and its test in `tests/unit`. A test fails without the change.
+3. `npm run lint`, `npm run check`, `npm test` and `npm run e2e` (the playground in Chromium, with
+   axe and a screenshot of every component page). A change that shows changes a screenshot: update
+   the pictures with the workflow's update run (see `.github/workflows/ci.yml`) and look at the
+   difference in the pull request.
+4. Once it is merged, each product moves its submodule to the new commit in a pull request of its
+   own (Dependabot opens them).
+
+## Try a kit change inside a product before it is merged
+
+In the product's checkout, point the submodule at your branch, run the product as usual, and put it
+back afterwards:
+
+```sh
+git -C web-ui/kit fetch origin my-branch
+git -C web-ui/kit checkout FETCH_HEAD
+cd web-ui && npm run dev
+# back to the pinned commit
+git submodule update web-ui/kit
+```
+
+For a branch that is only on your machine, fetch it from your clone of this repository instead:
+`git -C web-ui/kit fetch ../../../ui my-branch`.
+
+## Layout
+
+- `src/lib/ui`: the components and their helpers, `ui/settings` the settings rows and drafts
+- `src/lib/styles`: `tokens.css`, `base.css`, `a11y.css`
+- `src/lib/i18n`: strings, plural rules and every date, time, number and size format
+- `src/lib/shell`: the frame and its parts, the nav model, search and the accessibility settings
+- `src/lib/state`: theme, my status, pausing live updates
+- `src/lib/kit`: `setupKit`, the brand tokens and the string list
+- `src/routes`: the playground
