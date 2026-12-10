@@ -2,8 +2,9 @@
   Far-left vertical area rail (76 px on desktop, hidden when the signed-in
   account has only one area or on phone widths where PhoneBottomRail takes
   its place). Holds the logo (setupKit's railLogo, or the product's `logo`
-  snippet for a logo that is text, inline SVG or an icon), the area links,
-  Help and the account menu at the bottom.
+  snippet for a logo that is text, inline SVG or an icon) as a link home,
+  the area links, Help and the account menu at the bottom. The whole rail is
+  the navigation named "Areas".
 -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
@@ -43,10 +44,15 @@
 
 {#if areas.length > 1}
 	<nav class="rail" aria-label={t('shell.areas')}>
-		<a class="rail-brand" href={link(homeHref)} title={appName} aria-label={appName}>
-			{#if ownLogo}<span class="rail-own-logo">{@render ownLogo({ dark: theme.shown === 'dark' })}</span
-				>{:else if logo}<img class="rail-logo" src={logo} alt="" />{/if}
-		</a>
+		<!-- The logo leads home; without a logo there is nothing to see or press, so no link -->
+		{#if ownLogo || logo}
+			<a class="rail-brand" href={link(homeHref)} title={appName} aria-label={appName}>
+				{#if ownLogo}<span class="rail-own-logo">{@render ownLogo({ dark: theme.shown === 'dark' })}</span
+					>{:else}<img class="rail-logo" src={logo} alt="" />{/if}
+			</a>
+		{:else}
+			<div class="rail-brand"></div>
+		{/if}
 
 		<div class="rail-areas">
 			{#each areas as area (area.id)}

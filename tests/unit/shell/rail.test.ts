@@ -70,6 +70,23 @@ describe('Rail', () => {
 		expect(screen.getByRole('link', { name: 'Admin' })).toHaveAttribute('href', '/app/admin');
 		expect(screen.getByRole('button', { name: 'nav.help' })).toBeInTheDocument();
 	});
+
+	test('the logo is the link home, named after the product; without a logo there is no empty link', async () => {
+		const Rail = (await import('../../../src/lib/shell/Rail.svelte')).default;
+		const props = { areas: owner, activeAreaId: 'admin', helpOpen: false, helpId: 'help', onhelp: () => {} };
+		const withLogo = render(Rail, props);
+		expect(screen.getAllByRole('link')[0]).toHaveAccessibleName('Acme');
+		withLogo.unmount();
+
+		sample.logo = false;
+		render(Rail, props);
+		expect(screen.queryByRole('link', { name: 'Acme' })).toBeNull();
+		expect(screen.getAllByRole('link').map((a) => a.textContent?.trim())).toEqual([
+			'Phone',
+			'Supervisor',
+			'Admin'
+		]);
+	});
 });
 
 describe('AreaNav', () => {
