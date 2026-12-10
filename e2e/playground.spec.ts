@@ -10,6 +10,11 @@ import { SECTIONS } from '../src/routes/playground/sections.ts';
 
 const THEMES = ['light', 'dark'] as const;
 
+// One clock for every picture: "2 minutes ago" and dates read the same in each run
+test.beforeEach(async ({ page }) => {
+	await page.clock.setFixedTime(new Date('2026-12-09T10:00:00Z'));
+});
+
 async function settle(page: Page) {
 	await page.evaluate(() => document.fonts.ready);
 	// The galleries copy :hover and :focus rules to classes once the fonts are there
