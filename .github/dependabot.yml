@@ -1,0 +1,24 @@
+version: 2
+updates:
+  # Keep the versions equal to the products' (web-ui/package.json in NeoDesk
+  # and NeoPBX): a bump here goes into both products in the same week
+  - package-ecosystem: 'npm'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+    open-pull-requests-limit: 3
+    groups:
+      npm:
+        patterns:
+          - '*'
+
+  # The workflows pin actions by commit; this keeps the pins fresh
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+    open-pull-requests-limit: 3
+    groups:
+      github-actions:
+        patterns:
+          - '*'

@@ -1,0 +1,38 @@
+[
+	{
+		"id": "phone",
+		"icon": "phone",
+		"text": "Phone",
+		"href": "/phone",
+		"entries": [
+			{
+				"id": "phone",
+				"href": "/phone",
+				"text": "Phone",
+				"keywords": "",
+				"tabs": []
+			},
+			{
+				"id": "meetings",
+				"href": "/phone/meetings",
+				"text": "Meetings",
+				"keywords": "",
+				"tabs": []
+			},
+			{
+				"id": "status",
+				"href": "/phone/status",
+				"text": "Status and forwarding",
+				"keywords": "",
+				"tabs": []
+			},
+			{
+				"id": "calls",
+				"href": "/phone/calls",
+				"text": "Call log",
+				"keywords": "",
+				"tabs": []
+			}
+		]
+	}
+]

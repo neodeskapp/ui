@@ -1,0 +1,87 @@
+[
+	{
+		"id": "phone",
+		"icon": "phone",
+		"text": "Phone",
+		"href": "/phone",
+		"entries": [
+			{
+				"id": "phone",
+				"href": "/phone",
+				"text": "Phone",
+				"keywords": "web caller keypad",
+				"tabs": []
+			},
+			{
+				"id": "meetings",
+				"href": "/phone/meetings",
+				"text": "Meetings",
+				"keywords": "video",
+				"tabs": []
+			},
+			{
+				"id": "status",
+				"href": "/phone/status",
+				"text": "Status and forwarding",
+				"keywords": "presence",
+				"tabs": []
+			},
+			{
+				"id": "calls",
+				"href": "/phone/calls",
+				"text": "Call log",
+				"keywords": "history",
+				"tabs": []
+			}
+		]
+	},
+	{
+		"id": "supervisor",
+		"icon": "supervisor",
+		"text": "Supervisor",
+		"href": "/supervisor/live",
+		"entries": [
+			{
+				"id": "live",
+				"href": "/supervisor/live",
+				"text": "Live",
+				"keywords": "live calls queues agents switchboard parking statuses",
+				"tabs": []
+			},
+			{
+				"id": "wallboard",
+				"href": "/supervisor/wallboard",
+				"text": "Wallboard",
+				"keywords": "tv display",
+				"tabs": []
+			},
+			{
+				"id": "calls",
+				"href": "/supervisor/calls",
+				"text": "Calls",
+				"keywords": "history recordings transcripts",
+				"tabs": [
+					{
+						"id": "log",
+						"href": "/supervisor/calls",
+						"text": "Call log",
+						"keywords": "history cdr recordings transcripts"
+					},
+					{
+						"id": "faxes",
+						"href": "/supervisor/calls/faxes",
+						"text": "Faxes",
+						"keywords": "fax"
+					}
+				]
+			},
+			{
+				"id": "reports",
+				"href": "/supervisor/reports",
+				"text": "Reports",
+				"keywords": "statistics",
+				"tabs": []
+			}
+		]
+	}
+]
