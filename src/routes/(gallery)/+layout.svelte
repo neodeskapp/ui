@@ -10,7 +10,6 @@
 	import DialogHost from '#lib/ui/DialogHost.svelte';
 	import SegmentedFilter from '#lib/ui/SegmentedFilter.svelte';
 	import ToastHost from '#lib/ui/ToastHost.svelte';
-	import ConceptSwitch from '../playground/ConceptSwitch.svelte';
 	import { BRANDS, type Brand } from '../playground/host.svelte.ts';
 	import { viewOf, withView, type View } from '../playground/prefs.ts';
 
@@ -30,7 +29,6 @@
 <div class="pg">
 	<header class="pg-bar">
 		<a class="pg-home" href={link(withView('/', view))}>Neo UI</a>
-		<ConceptSwitch />
 		<div class="pg-views">
 			<SegmentedFilter
 				label="Brand"

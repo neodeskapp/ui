@@ -1,13 +1,9 @@
-# The playground on GitHub Pages: main at the root, each design concept
-# (a branch concept-<name>) under /concepts/<name>/. Every build names the
-# concepts, so each page links to the same page in the others
-# (src/routes/playground/ConceptSwitch.svelte). A push to main or to a
-# concept branch publishes all of them again.
+# The playground of main on GitHub Pages. A push to main publishes it again.
 name: Pages
 
 on:
   push:
-    branches: [main, 'concept-*']
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -20,47 +16,30 @@ concurrency:
 
 jobs:
   build:
-    name: build the playground of main and each concept
+    name: build the playground
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          ref: main
-          fetch-depth: 0
+          fetch-depth: 1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: .node-version
           cache: npm
+      - name: Install
+        run: npx -y npm@11.6.2 ci --no-audit --no-fund
       - name: Build
         run: |
           set -euo pipefail
-          root="/${GITHUB_REPOSITORY#*/}"
-          site="$RUNNER_TEMP/site"
-          concepts=$(git for-each-ref --format='%(refname:lstrip=3)' 'refs/remotes/origin/concept-*' \
-            | sed 's/^concept-//' | sort | paste -sd, -)
-          echo "Concepts: ${concepts:-none}"
-          build() {
-            local ref="$1" name="$2" src="$RUNNER_TEMP/src-${2:-main}" dest="$site${2:+/concepts/$2}"
-            git worktree add --detach "$src" "origin/$ref"
-            (
-              cd "$src"
-              npx -y npm@11.6.2 ci --no-audit --no-fund
-              UI_BASE="$root${name:+/concepts/$name}" VITE_UI_ROOT="$root" \
-                VITE_UI_CONCEPTS="$concepts" VITE_UI_CONCEPT="$name" npm run build
-            )
-            # main's list of addresses, so every build has the same pages
-            node scripts/pages-paths.mjs "$src/build"
-            mkdir -p "$dest"
-            cp -r "$src/build/." "$dest/"
-          }
-          build main ''
-          for name in ${concepts//,/ }; do build "concept-$name" "$name"; done
-          cp "$site/index.html" "$site/404.html"
-          touch "$site/.nojekyll"
+          UI_BASE="/${GITHUB_REPOSITORY#*/}" npm run build
+          # Every address of the playground gets a page of its own
+          node scripts/pages-paths.mjs build
+          cp build/index.html build/404.html
+          touch build/.nojekyll
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
-          path: ${{ runner.temp }}/site
+          path: build
 
   deploy:
     name: publish
