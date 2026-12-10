@@ -118,7 +118,12 @@
 			background-color var(--motion),
 			border-color var(--motion);
 	}
+	.btn {
+		text-decoration-thickness: 1px;
+		text-underline-offset: 4px;
+	}
 	.btn:hover {
+		text-decoration-thickness: 2px;
 		background: var(--btn-hover-bg);
 		color: var(--btn-ink);
 	}

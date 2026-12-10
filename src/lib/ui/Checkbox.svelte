@@ -81,12 +81,67 @@
 		width: var(--check-size);
 		height: var(--check-size);
 		margin: 0;
-		accent-color: var(--accent);
+		accent-color: var(--check-on, var(--accent));
 		cursor: pointer;
 	}
 	/* Switches render as plain checkboxes; one that can't be changed is drawn by base.css */
-	input.toggle-switch:not(:disabled) {
-		appearance: auto;
+	/* Switch: a track with a knob, on in the accent colour. The track's
+	   colour reaches 3:1 on every surface (--border), the knob is the page's
+	   colour, so on and off differ in place and in colour. */
+	input.toggle-switch {
+		appearance: none;
+		position: relative;
+		width: var(--switch-w);
+		height: var(--switch-h);
+		border: 0;
+		border-radius: 2px;
+		background: var(--border);
+		transition: background-color var(--motion);
+	}
+	input.toggle-switch::before {
+		position: absolute;
+		top: 2px;
+		inset-inline-start: 2px;
+		width: calc(var(--switch-h) - 4px);
+		height: calc(var(--switch-h) - 4px);
+		border-radius: 1px;
+		background: var(--bg);
+		content: '';
+		transition: transform var(--motion);
+	}
+	input.toggle-switch:checked {
+		background: var(--switch-on);
+	}
+	input.toggle-switch:checked::before {
+		transform: translateX(calc(var(--switch-w) - var(--switch-h)));
+	}
+	input.toggle-switch:checked:dir(rtl)::before {
+		transform: translateX(calc(var(--switch-h) - var(--switch-w)));
+	}
+	/* Off limits: the track in the muted text colour (base.css draws
+	   disabled checkboxes; a switch keeps its own shape) */
+	input.toggle-switch:disabled:not(:indeterminate),
+	input.toggle-switch:disabled:checked:not(:indeterminate) {
+		border: 0;
+		border-radius: 2px;
+		background: var(--text-muted);
+		mask: none;
+		cursor: not-allowed;
+	}
+	@media (forced-colors: active) {
+		input.toggle-switch {
+			border: 1px solid ButtonText;
+			background: Canvas;
+		}
+		input.toggle-switch::before {
+			background: ButtonText;
+		}
+		input.toggle-switch:checked {
+			background: Highlight;
+		}
+		input.toggle-switch:checked::before {
+			background: HighlightText;
+		}
 	}
 	.checkbox-row {
 		display: flex;

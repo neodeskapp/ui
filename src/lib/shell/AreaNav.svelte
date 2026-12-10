@@ -167,6 +167,16 @@
 		text-align: end;
 		color: var(--count-ink);
 	}
+	/* The open entry: in ink, underlined; no fill */
+	.nav-entry[aria-current='page'] .nav-entry-label,
+	.nav-entry:hover .nav-entry-label {
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 6px;
+	}
+	.nav-entry[aria-current='page'] .nav-entry-label {
+		text-decoration-thickness: 2px;
+	}
 	.nav-entry[aria-current='page'] {
 		background: var(--nav-current-bg);
 		color: var(--nav-current-ink);

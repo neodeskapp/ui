@@ -772,7 +772,7 @@
 		width: var(--check-size);
 		height: var(--check-size);
 		margin: 0;
-		accent-color: var(--accent);
+		accent-color: var(--check-on, var(--accent));
 		cursor: pointer;
 	}
 	.select-col input:disabled {

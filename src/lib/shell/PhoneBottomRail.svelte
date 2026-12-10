@@ -74,7 +74,7 @@
 			text-decoration: none;
 		}
 		.bottom-rail-btn[aria-current='true'] {
-			color: var(--rail-current-ink);
+			color: var(--rail-on);
 			font-weight: 600;
 		}
 		.bottom-rail-btn[aria-current='true']::before {
@@ -82,7 +82,7 @@
 			top: 0;
 			width: 28px;
 			height: var(--tab-mark-h);
-			background: var(--rail-current-ink);
+			background: var(--rail-on);
 			content: '';
 		}
 	}

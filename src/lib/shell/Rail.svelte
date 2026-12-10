@@ -196,7 +196,7 @@
 		.rail-item:not([aria-current='true']):hover,
 		.rail-icon-btn:hover {
 			background: var(--rail-hover-bg);
-			color: var(--rail-current-ink);
+			color: var(--rail-on);
 		}
 	}
 	@media (max-width: 767px) {
