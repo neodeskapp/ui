@@ -148,7 +148,9 @@ test('between phone and desktop the top bar fits: the search field gives way to 
 	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(768);
 });
 
-test("a page's own select gets the field style of the kit's Select from the base styles", async ({ page }) => {
+test("a page's own select gets the field style of the kit's Select from the base styles", async ({
+	page
+}) => {
 	await page.goto('/components/kit-fields');
 	const look = (sel: string) =>
 		page
