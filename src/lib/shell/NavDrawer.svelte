@@ -184,7 +184,7 @@
 		height: 40px;
 		padding: 0;
 		border: 0;
-		border-radius: 10px;
+		border-radius: var(--shell-radius);
 		background: transparent;
 		color: var(--np-ink-2);
 		cursor: pointer;
@@ -205,7 +205,7 @@
 		min-width: 0;
 		min-height: 54px;
 		padding: 6px 2px;
-		border-radius: 10px;
+		border-radius: var(--shell-radius);
 		color: var(--np-ink-2);
 		font-size: 11px;
 		font-weight: 500;
@@ -237,7 +237,7 @@
 		justify-content: space-between;
 		min-height: 40px;
 		padding: 0 10px;
-		border-radius: var(--np-radius-s);
+		border-radius: var(--nav-radius);
 		color: var(--np-ink-2);
 		font-size: 14px;
 		text-decoration: none;

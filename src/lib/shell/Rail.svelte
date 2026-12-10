@@ -93,8 +93,8 @@
 		height: calc(100vh - var(--viewing-banner-h, 0px));
 		height: calc(100dvh - var(--viewing-banner-h, 0px));
 		padding: 0 6px 14px;
-		border-inline-end: 1px solid var(--np-line);
-		background: var(--np-rail);
+		border-inline-end: 1px solid var(--rail-line);
+		background: var(--rail-bg);
 	}
 	.rail-brand {
 		display: grid;
@@ -135,8 +135,8 @@
 		width: 100%;
 		min-height: 54px;
 		padding: 6px 2px;
-		border-radius: 10px;
-		color: var(--np-ink-2);
+		border-radius: var(--shell-radius);
+		color: var(--rail-ink);
 		font-size: 11px;
 		font-weight: 500;
 		line-height: 14px;
@@ -154,8 +154,8 @@
 	}
 	/* The open area: filled, in ink; no frame and no bar at its edge */
 	.rail-item[aria-current='true'] {
-		background: var(--np-pressed);
-		color: var(--np-ink);
+		background: var(--rail-current-bg);
+		color: var(--rail-current-ink);
 		font-weight: 600;
 	}
 	.rail-foot {
@@ -173,17 +173,17 @@
 		height: 40px;
 		padding: 0;
 		border: 0;
-		border-radius: 10px;
+		border-radius: var(--shell-radius);
 		background: transparent;
-		color: var(--np-ink-2);
+		color: var(--rail-ink);
 		cursor: pointer;
 		transition:
 			background-color var(--np-motion-fill),
 			color var(--np-motion-fill);
 	}
 	.rail-icon-btn[aria-expanded='true'] {
-		background: var(--np-pressed);
-		color: var(--np-ink);
+		background: var(--rail-current-bg);
+		color: var(--rail-current-ink);
 	}
 	/* Windows contrast themes drop the fill: the open area gets a frame */
 	@media (forced-colors: active) {
@@ -195,8 +195,8 @@
 	@media (hover: hover) {
 		.rail-item:not([aria-current='true']):hover,
 		.rail-icon-btn:hover {
-			background: var(--np-hover);
-			color: var(--np-ink);
+			background: var(--rail-hover-bg);
+			color: var(--rail-current-ink);
 		}
 	}
 	@media (max-width: 767px) {

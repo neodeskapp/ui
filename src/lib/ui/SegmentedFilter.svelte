@@ -65,9 +65,10 @@
 		min-height: var(--control-h);
 		padding: 0 var(--control-pad-x);
 		border: 0;
-		border-radius: var(--control-radius);
+		border-radius: var(--seg-radius);
 		background: transparent;
 		color: var(--text-muted);
+		box-shadow: inset 0 calc(-1 * var(--tab-mark-h)) 0 transparent;
 		font: inherit;
 		font-weight: var(--control-weight);
 		line-height: var(--control-leading);
@@ -82,9 +83,10 @@
 		color: var(--text);
 	}
 	.filter-btn[aria-pressed='true'] {
-		background: var(--hover);
-		color: var(--text);
-		font-weight: 600;
+		background: var(--seg-on-bg);
+		color: var(--seg-on-ink);
+		font-weight: var(--strong);
+		box-shadow: inset 0 calc(-1 * var(--tab-mark-h)) 0 var(--seg-on-mark);
 	}
 	.filter-btn:disabled {
 		opacity: 0.5;
