@@ -29,6 +29,11 @@ the source with its own Svelte, SvelteKit and Vite. There is no npm package and 
    }
    ```
 
+   The kit has more files in the folders it shares with a product (`shell`, `state`, `i18n`, `util`,
+   `settings`), and each needs its line. `node kit/scripts/imports.mjs` in the product's `web-ui`
+   says which lines are missing or stale, and `--write` puts them in; a product's unit test runs it,
+   so a new kit file can't be forgotten.
+
    A kit file's own `#lib/...` imports resolve through this repository's `package.json`, so they
    always land in the kit. The kit's packages (`peerDependencies` here) come from the product's
    `node_modules`, so there is one Svelte in the build. Never run `npm install` inside the submodule
