@@ -136,7 +136,15 @@
 		color: var(--text-muted);
 		font-size: var(--text-sm);
 	}
-	/* Selected: the filled radio or box says it; the row stays on the page */
+	/* Selected: the filled radio or box says it; the row stays on the page.
+	   Windows contrast themes get a frame in the selection colour too, so the
+	   chosen row reads as chosen from across the screen */
+	@media (forced-colors: active) {
+		.choice:has(input:checked) {
+			outline: 2px solid Highlight;
+			outline-offset: -2px;
+		}
+	}
 	.choice:has(input:disabled) {
 		cursor: not-allowed;
 		color: var(--text-muted);

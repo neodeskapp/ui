@@ -132,7 +132,10 @@
 		display: flex;
 		align-items: center;
 		gap: 10px;
-		width: 360px;
+		/* The product may give its label more room (--search-w); between
+		   phone and desktop it gives way to the bar's buttons */
+		width: var(--search-w, 360px);
+		min-width: 0;
 		max-width: 100%;
 		height: 36px;
 		padding: 0 10px 0 12px;
