@@ -61,10 +61,16 @@ the source with its own Svelte, SvelteKit and Vite. There is no npm package and 
    5180 with every component in every state, in light and dark, with NeoDesk's and NeoPBX's
    colours.
 2. Change the component and its test in `tests/unit`. A test fails without the change.
-3. `npm run lint`, `npm run check`, `npm test` and `npm run e2e` (the playground in Chromium, with
-   axe and a screenshot of every component page). A change that shows changes a screenshot: update
-   the pictures with the workflow's update run (see `.github/workflows/ci.yml`) and look at the
-   difference in the pull request.
+3. `npm run lint`, `npm run check` and `npm test`. CI also runs the playground in Chromium with axe
+   and compares a screenshot of every component page and of the frame with the pictures in
+   `e2e/shots`. The pictures come from Playwright's Linux image, so a change people can see gets new
+   ones from CI, and the pull request shows the difference:
+
+   ```sh
+   gh workflow run ci.yml --ref my-branch -f update_shots=true
+   gh run download <run id> -n shots -D e2e/shots
+   ```
+
 4. Once it is merged, each product moves its submodule to the new commit in a pull request of its
    own (Dependabot opens them).
 

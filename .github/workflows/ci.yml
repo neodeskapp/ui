@@ -12,7 +12,14 @@ on:
   push:
     branches: [main]
   # By hand on any branch: gh workflow run ci.yml --ref <branch>
+  # With -f update_shots=true the browser job writes new pictures for
+  # e2e/shots and keeps them as the artifact "shots" (gh run download).
   workflow_dispatch:
+    inputs:
+      update_shots:
+        description: Write new screenshots instead of comparing
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -73,8 +80,46 @@ jobs:
       - name: Playground build
         run: npm run build
 
+  browser:
+    name: playground in Chromium (axe, screenshots)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Playwright's own image: the browsers and fonts are the same in every
+    # run, so a screenshot differs only when the page does
+    container:
+      image: mcr.microsoft.com/playwright:v1.64.1-noble
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 1
+      - name: Install
+        run: npx -y npm@11.6.2 ci --no-audit --no-fund
+      - name: Playground build
+        run: npm run build
+      - name: Compare
+        if: ${{ !inputs.update_shots }}
+        env:
+          HOME: /root
+        run: npx playwright test
+      - name: Write new pictures
+        if: ${{ inputs.update_shots }}
+        env:
+          HOME: /root
+        run: npx playwright test --update-snapshots
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: ${{ inputs.update_shots }}
+        with:
+          name: shots
+          path: e2e/shots
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: failure()
+        with:
+          name: test-results
+          path: test-results
+          retention-days: 7
+
   passed:
-    needs: [checks, web]
+    needs: [checks, web, browser]
     if: always()
     name: CI passed
     runs-on: ubuntu-latest
