@@ -179,81 +179,95 @@
 
 	/* Look: the choices a design concept makes, in one place. Components
 	   read these; the values here are the console as it is. */
-	--strong: 600; /* labels, row titles, setting names, table headings */
-	--title-weight: 500;
-	--title-tracking: -0.02em;
-	--h2-size: var(--text-md);
+	--strong: 500; /* labels, row titles, setting names, table headings */
+	--title-weight: 600;
+	--title-tracking: -0.025em;
+	--h2-size: 1.25rem;
 	--h2-weight: 600;
 	--muted-size: var(--text-sm); /* help lines and second lines of rows */
 	/* Fields: the frame of every input, select, text area and search field */
-	--field-bg: var(--bg);
+	--field-bg: var(--np-fill);
 	--field-line: var(--border);
-	--field-bw: 1px;
-	--field-radius: var(--control-radius);
+	--field-bw: 0 0 2px;
+	--field-radius: var(--radius) var(--radius) 0 0;
 	--field-off-bg: var(--bg-subtle);
 	/* The top bar's search button */
 	--search-bg: var(--np-fill);
 	--search-hover-bg: var(--np-pressed);
-	--search-line: transparent;
-	--search-bw: 0px;
-	--search-radius: var(--shell-radius);
-	--search-ink: var(--np-ink-2);
+	--search-line: var(--border);
+	--search-bw: 0 0 2px;
+	--search-radius: var(--radius) var(--radius) 0 0;
+	--search-ink: var(--text-muted);
 	/* Buttons: the secondary (text) button and the primary one */
 	--btn-ink: var(--text);
 	--btn-icon: currentColor;
-	--btn-bg: transparent;
+	--btn-bg: var(--np-fill);
 	--btn-line: transparent;
-	--btn-hover-bg: var(--hover);
+	--btn-hover-bg: var(--np-pressed);
 	--btn-deco: none;
 	--btn-primary-bg: var(--accent);
 	--btn-primary-hover: var(--accent-hover);
 	--btn-primary-ink: var(--on-accent);
 	--btn-radius: var(--control-radius);
 	/* The frame: rail, entry list, tabs */
-	--shell-radius: 10px;
-	--nav-radius: var(--np-radius-s);
-	--nav-h: 38px;
-	--nav-size: 14px;
-	--nav-ink: var(--np-ink-2);
-	--nav-weight: 450;
+	--shell-radius: var(--radius);
+	--nav-radius: var(--radius);
+	--nav-h: 42px;
+	--nav-size: 15px;
+	--nav-ink: var(--text);
+	--nav-weight: 400;
 	--nav-hover-bg: var(--np-hover);
-	--nav-current-bg: var(--np-fill);
-	--nav-current-ink: var(--np-ink);
+	--nav-current-bg: color-mix(in srgb, var(--accent) 14%, var(--bg));
+	--nav-current-ink: var(--accent);
 	--nav-current-weight: 600;
-	--entry-bg: var(--np-bg);
-	--rail-bg: var(--np-rail);
-	--rail-ink: var(--np-ink-2);
-	--rail-hover-bg: var(--np-hover);
-	--rail-current-bg: var(--np-pressed);
-	--rail-current-ink: var(--np-ink);
+	--entry-bg: var(--bg);
+	--rail-bg: #141616;
+	--rail-ink: #b4bdbf;
+	--rail-hover-bg: rgb(255 255 255 / 0.08);
+	--rail-current-bg: var(--accent);
+	--rail-current-ink: var(--on-accent);
 	--rail-line: var(--np-line);
-	--topbar-bg: var(--np-bg);
-	--tab-mark: var(--np-ink);
-	--tab-mark-h: 2px;
-	--count-ink: var(--np-amber);
+	--topbar-bg: var(--bg);
+	--tab-mark: var(--accent);
+	--tab-mark-h: 3px;
+	--count-ink: var(--accent);
 	/* Selection in a segmented filter */
-	--seg-on-bg: var(--hover);
-	--seg-on-ink: var(--text);
+	--seg-on-bg: color-mix(in srgb, var(--accent) 14%, var(--bg));
+	--seg-on-ink: var(--accent);
 	--seg-on-mark: transparent;
 	--seg-radius: var(--control-radius);
 	/* Rows of lists and tables */
 	--row-hover-bg: var(--bg-subtle);
 	--row-selected-bg: var(--hover);
-	--th-ink: var(--text-muted);
+	--th-ink: var(--text);
 	--th-size: var(--text-sm);
 	/* Layers over the page: menus, dialogs, sheets, toasts, the save bar */
-	--float-line: var(--rule);
+	--float-line: var(--np-line-strong);
 	--float-radius: var(--radius);
-	--float-shadow: var(--shadow-float);
-	--sheet-top-radius: 18px;
-	--bar-bg: var(--bg-float);
+	--float-shadow: none;
+	--sheet-top-radius: 12px;
+	--bar-bg: color-mix(in srgb, var(--accent) 12%, var(--bg));
 	--bar-line: var(--border);
-	--bar-bw: 1px;
+	--bar-bw: 0;
 	--bar-radius: var(--radius);
-	--bar-shadow: var(--shadow-float);
+	--bar-shadow: none;
+	/* Switch (track) */
+	--switch-w: 36px;
+	--switch-h: 20px;
+	--switch-on: var(--accent);
 	/* Copy fields (ValueField) */
-	--value-bg: var(--bg-subtle);
-	--value-line: var(--rule);
+	--value-bg: var(--np-fill);
+	--value-line: transparent;
+	--area-bw: 0 0 2px;
+	--rail-on: #ffffff;
+	--control-h: 40px;
+	--control-h-sm: 32px;
+	--row-h: 52px;
+	--title-size: 2.25rem;
+	--title-line: 2.75rem;
+	--page-pad: var(--space-6);
+	--shadow-float: none;
+	--np-shadow: none;
 }
 
 :root[data-theme='dark'] {
@@ -318,5 +332,32 @@
 		--np-motion-fill: 0ms;
 		--np-motion-sheet: 0ms;
 		--np-press-scale: 1;
+	}
+}
+
+/* The concept's dark values */
+:root[data-theme='dark'] {
+	--shadow-float: none;
+	--np-shadow: none;
+	--rail-bg: #0b0d0d;
+	--rail-line: #29302f;
+}
+/* Bold: phones keep a large title, and narrow screens a smaller page margin */
+@media (max-width: 767px) {
+	:root {
+		--title-size: 1.75rem;
+		--title-line: 2.25rem;
+		--page-pad: var(--space-5);
+	}
+}
+@media (max-width: 640px) {
+	:root {
+		--page-pad: var(--space-4);
+	}
+}
+@media (pointer: coarse) {
+	:root {
+		--control-h: 44px;
+		--control-h-sm: 44px;
 	}
 }

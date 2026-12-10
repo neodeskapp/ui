@@ -74,10 +74,10 @@ describe('the frame', () => {
 		expect(again.container.querySelector('.site-name')).toHaveTextContent('Acme');
 	});
 
-	test("the rail shows the product's logo for the theme shown", async () => {
+	test("the rail is dark in both themes and shows the product's logo for dark ground", async () => {
 		const view = await frame();
 		const logo = view.container.querySelector('.rail-logo');
-		expect(logo).toHaveAttribute('src', '/img/acme-light.svg');
+		expect(logo).toHaveAttribute('src', '/img/acme-dark.svg');
 		theme.shown = 'dark';
 		flushSync();
 		expect(logo).toHaveAttribute('src', '/img/acme-dark.svg');

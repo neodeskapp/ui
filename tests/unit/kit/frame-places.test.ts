@@ -92,7 +92,8 @@ describe("the product's places", () => {
 			}))
 		});
 		expect(view.container.querySelector('.area-nav .p-foot')).toHaveTextContent('Powered by Acme');
-		expect(view.container.querySelector('.rail .p-logo')).toHaveTextContent('light');
+		// The rail is dark in both themes
+		expect(view.container.querySelector('.rail .p-logo')).toHaveTextContent('dark');
 		expect(view.container.querySelector('.rail-logo')).toBeNull();
 	});
 

@@ -71,7 +71,7 @@
 		display: block;
 		align-self: center;
 		min-width: 0;
-		padding: 0 var(--space-3);
+		padding: 0 var(--space-3) 0 var(--value-pad, var(--space-3));
 		overflow: hidden;
 		font-family: var(--mono);
 		font-size: var(--text-base);
@@ -90,10 +90,12 @@
 		border: 0;
 		border-inline-start: 1px solid var(--value-line);
 		background: transparent;
-		color: var(--accent);
+		color: var(--btn-ink);
 		font: inherit;
 		font-size: var(--text-sm);
-		font-weight: 600;
+		font-weight: var(--control-weight);
+		text-decoration: var(--btn-deco);
+		text-underline-offset: 4px;
 		cursor: pointer;
 	}
 	.value-field > button > :global(.material-icons) {

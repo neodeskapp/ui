@@ -10,7 +10,6 @@
 	import { t } from '#lib/i18n/i18n.svelte.ts';
 	import { host } from '#lib/kit/host.ts';
 	import { link } from '#lib/nav.ts';
-	import { theme } from '#lib/state/theme.svelte.ts';
 	import AccountMenu from './AccountMenu.svelte';
 	import RailIcon from './RailIcon.svelte';
 	import { defaultHref, type NavArea } from './nav-model.ts';
@@ -38,14 +37,18 @@
 
 	const homeHref = $derived(defaultHref(areas));
 	const appName = $derived(host().appName());
-	const logo = $derived(host().railLogo(theme.shown === 'dark'));
+	// The rail is dark in both themes: it always shows the logo for dark ground
+	const logo = $derived(host().railLogo(true));
 </script>
 
 {#if areas.length > 1}
 	<nav class="rail" aria-label={t('shell.areas')}>
 		<a class="rail-brand" href={link(homeHref)} title={appName} aria-label={appName}>
-			{#if ownLogo}<span class="rail-own-logo">{@render ownLogo({ dark: theme.shown === 'dark' })}</span
-				>{:else if logo}<img class="rail-logo" src={logo} alt="" />{/if}
+			{#if ownLogo}<span class="rail-own-logo">{@render ownLogo({ dark: true })}</span>{:else if logo}<img
+					class="rail-logo"
+					src={logo}
+					alt=""
+				/>{/if}
 		</a>
 
 		<div class="rail-areas">
@@ -196,7 +199,7 @@
 		.rail-item:not([aria-current='true']):hover,
 		.rail-icon-btn:hover {
 			background: var(--rail-hover-bg);
-			color: var(--rail-current-ink);
+			color: var(--rail-on);
 		}
 	}
 	@media (max-width: 767px) {
