@@ -37,7 +37,7 @@ jobs:
           set -euo pipefail
           root="/${GITHUB_REPOSITORY#*/}"
           site="$RUNNER_TEMP/site"
-          concepts=$(git for-each-ref --format='%(refname:lstrip=4)' 'refs/remotes/origin/concept-*' \
+          concepts=$(git for-each-ref --format='%(refname:lstrip=3)' 'refs/remotes/origin/concept-*' \
             | sed 's/^concept-//' | sort | paste -sd, -)
           echo "Concepts: ${concepts:-none}"
           build() {
