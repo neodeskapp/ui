@@ -120,6 +120,13 @@ export interface KitHost {
 	/** More items of the account menu, after the account page */
 	accountItems?(): readonly AccountItem[];
 
+	/**
+	 * A person's name as the console shows it, from the name a record holds
+	 * (an erased account's placeholder in the reader's language). Without
+	 * it the name shows as it is.
+	 */
+	personName?(name: string): string;
+
 	/** The address of a person's picture */
 	avatarUrl(id: string, version: string): string;
 	/**

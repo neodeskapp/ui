@@ -4,9 +4,12 @@
   signed in). user: a name or a user object ({ id, username, display_name,
   first_name, last_name, has_avatar, avatar_version }); the name shown is
   display_name, else first and last name, else username. picture, size,
-  presence and presenceLabel go to the Avatar. No name gives Empty.
+  presence and presenceLabel go to the Avatar. No name gives Empty; the
+  name passes through setupKit's personName (an erased account's name in
+  the reader's language).
 -->
 <script lang="ts">
+	import { host } from '#lib/kit/host.ts';
 	import type { Presence } from '#lib/state/presence.svelte.ts';
 	import { displayName, type PersonLike } from '#lib/util/display.ts';
 	import Avatar from './Avatar.svelte';
@@ -23,7 +26,11 @@
 	}
 
 	let { user, avatar = false, picture, size, presence, presenceLabel, empty }: Props = $props();
-	const name = $derived(displayName(user));
+	const name = $derived.by(() => {
+		const plain = displayName(user);
+		const shown = host().personName;
+		return plain && shown ? shown(plain) : plain;
+	});
 </script>
 
 {#if !name}
