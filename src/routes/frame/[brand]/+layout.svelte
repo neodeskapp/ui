@@ -14,6 +14,7 @@
 	import ViewingAsBanner from '#lib/shell/ViewingAsBanner.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import IconButton from '#lib/ui/IconButton.svelte';
+	import ConceptSwitch from '../../playground/ConceptSwitch.svelte';
 	import { frameBase, play } from '../../playground/host.svelte.ts';
 
 	let { children }: { children: Snippet } = $props();
@@ -125,6 +126,8 @@
 				onstop={async () => {}}
 				onexpire={() => {}}
 			/>
+		{:else}
+			<ConceptSwitch bar />
 		{/if}
 	{/snippet}
 	{@render children()}

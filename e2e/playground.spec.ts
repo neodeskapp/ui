@@ -173,3 +173,54 @@ test('the start page links every component page', async ({ page }) => {
 		await expect(page.getByRole('link', { name: s.title, exact: true })).toBeVisible();
 	await noAxeViolations(page);
 });
+
+// The sample console's pages (src/routes/playground/console): axe finds
+// nothing in either theme, also at phone width
+const CONSOLE = [
+	{ brand: 'neopbx', path: '/admin', title: 'Home' },
+	{ brand: 'neopbx', path: '/admin/people/extensions', title: 'People' },
+	{ brand: 'neopbx', path: '/admin/settings/server', title: 'Settings' },
+	{ brand: 'neopbx', path: '/admin/people/departments', title: 'People' },
+	{ brand: 'neopbx', path: '/admin/lines', title: 'Lines' },
+	{ brand: 'neodesk', path: '', title: 'Home' },
+	{ brand: 'neodesk', path: '/manage/users', title: 'Users' },
+	{ brand: 'neodesk', path: '/settings/general', title: 'General' },
+	{ brand: 'neodesk', path: '/support/chat', title: 'Chat' }
+] as const;
+
+for (const theme of THEMES) {
+	for (const c of CONSOLE) {
+		test(`the sample console, ${c.brand}${c.path || ' home'}, ${theme}`, async ({ page }) => {
+			await page.goto(`/frame/${c.brand}${c.path}${theme === 'dark' ? '?theme=dark' : ''}`);
+			await expect(page.getByRole('heading', { level: 1, name: c.title })).toBeVisible();
+			await settle(page);
+			await noAxeViolations(page);
+			await page.setViewportSize({ width: 390, height: 844 });
+			await noAxeViolations(page);
+		});
+	}
+}
+
+test('the sample console: a row opens its sheet, the row menu asks before deleting, the settings list their changes', async ({
+	page
+}) => {
+	await page.goto('/frame/neodesk/manage/users');
+	await page.getByRole('rowheader', { name: /Lukas Meyer/ }).click();
+	const sheet = page.getByRole('dialog', { name: 'Lukas Meyer' });
+	await expect(sheet.getByText('lukas@fernhill-it.de').first()).toBeVisible();
+	await noAxeViolations(page);
+	await sheet.getByRole('button', { name: 'Close' }).last().click();
+	await expect(sheet).toBeHidden();
+
+	await page.getByRole('button', { name: 'Actions for Tom Albers' }).click();
+	await page.getByRole('menuitem', { name: /Remove user/ }).click();
+	const ask = page.getByRole('alertdialog').or(page.getByRole('dialog', { name: 'Remove user?' }));
+	await expect(ask).toBeVisible();
+	await ask.getByRole('button', { name: 'Remove user' }).click();
+	await expect(page.getByRole('rowheader', { name: /Tom Albers/ })).toBeHidden();
+
+	await page.goto('/frame/neodesk/settings/general');
+	await expect(page.getByText('2 unsaved changes')).toBeVisible();
+	await page.getByRole('button', { name: 'Discard' }).click();
+	await expect(page.getByText('2 unsaved changes')).toBeHidden();
+});

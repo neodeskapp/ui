@@ -14,6 +14,31 @@
 		{ brand: 'neopbx', path: '/admin/people' },
 		{ brand: 'neodesk', path: '/support/devices' }
 	] as const;
+	// The sample console's pages (playground/console/data.ts)
+	const pages = [
+		{
+			brand: 'neopbx',
+			items: [
+				['/admin', 'Home'],
+				['/admin/people/extensions', 'A list with row menus and a sheet'],
+				['/admin/settings/server', 'Settings with unsaved changes'],
+				['/phone/calls', 'Call log'],
+				['/admin/people/departments', 'An empty list'],
+				['/admin/lines', 'A list that did not load']
+			]
+		},
+		{
+			brand: 'neodesk',
+			items: [
+				['', 'Home'],
+				['/manage/users', 'A list with row menus and a sheet'],
+				['/settings/general', 'Settings with unsaved changes'],
+				['/support/sessions', 'Sessions'],
+				['/support/devices/groups', 'An empty list'],
+				['/support/chat', 'A list that did not load']
+			]
+		}
+	] as const;
 </script>
 
 <svelte:head><title>Neo UI</title></svelte:head>
@@ -31,6 +56,15 @@
 	{/each}
 </ul>
 <p class="pg-note">Narrow the window below 768 px for the phone layout.</p>
+
+{#each pages as p (p.brand)}
+	<h2 class="pg-h2">{BRANDS.find((b) => b.id === p.brand)?.name} pages</h2>
+	<ul class="pg-list">
+		{#each p.items as [path, label] (path)}
+			<li><a href={link(withView(frameBase(p.brand) + path, view))}>{label}</a></li>
+		{/each}
+	</ul>
+{/each}
 
 <h2 class="pg-h2">Components</h2>
 <ul class="pg-list pg-columns">

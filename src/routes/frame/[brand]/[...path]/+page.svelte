@@ -1,6 +1,7 @@
 <!--
-  A page inside the frame: the entry's name, its tabs, and a list in a
-  table, so the frame shows with a page in it. Sample text.
+  A page inside the frame: the entry's name, its tabs, and the sample
+  console's page for the address (playground/console/data.ts), or a plain
+  list in a table where the sample has none. Sample text.
 -->
 <script lang="ts">
 	import { page } from '$app/state';
@@ -17,9 +18,15 @@
 	import Toolbar from '#lib/ui/Toolbar.svelte';
 	import User from '#lib/ui/User.svelte';
 	import type { Column } from '#lib/ui/table.ts';
+	import { play } from '../../../playground/host.svelte.ts';
+	import { pageFor } from '../../../playground/console/data.ts';
+	import HomePage from '../../../playground/console/HomePage.svelte';
+	import ListPage from '../../../playground/console/ListPage.svelte';
+	import SettingsPage from '../../../playground/console/SettingsPage.svelte';
 
 	const match = $derived(findNavMatch(host().nav(), appPath(page.url.pathname), page.url.searchParams));
-	const title = $derived(match.entry?.text ?? match.area?.text ?? 'Page');
+	const spec = $derived(pageFor(play.brand, page.params.path ? `/${page.params.path}` : ''));
+	const title = $derived(spec?.kind === 'home' ? 'Home' : (match.entry?.text ?? match.area?.text ?? 'Page'));
 
 	interface Row {
 		id: string;
@@ -50,14 +57,34 @@
 
 <h1>{title}</h1>
 <EntryTabs />
-<ReadOnlyHint writes={['sample.edit']} />
-<Toolbar>
-	<SearchField label="Search" placeholder="Search by name" bind:value={query} />
-	<Button variant="primary" icon="add">Add</Button>
-</Toolbar>
-<Table
-	label={title}
-	rows={rows.filter((r) => r.name.toLowerCase().includes(query.toLowerCase()))}
-	{columns}
-	key={(r) => r.id}
-/>
+{#if spec?.kind === 'home'}
+	<HomePage {spec} />
+{:else if spec?.kind === 'list'}
+	{#key spec}<ListPage {spec} {title} />{/key}
+{:else if spec?.kind === 'settings'}
+	{#key spec}<SettingsPage {spec} />{/key}
+{:else if spec}
+	<Table
+		label={title}
+		rows={[] as Row[]}
+		{columns}
+		key={(r) => r.id}
+		error={spec.kind === 'error' ? spec.text : null}
+		onretry={() => {}}
+		emptyText={spec.text}
+	>
+		{#snippet emptyActions()}<Button variant="primary" icon="add">{spec.action}</Button>{/snippet}
+	</Table>
+{:else}
+	<ReadOnlyHint writes={['sample.edit']} />
+	<Toolbar>
+		<SearchField label="Search" placeholder="Search by name" bind:value={query} />
+		<Button variant="primary" icon="add">Add</Button>
+	</Toolbar>
+	<Table
+		label={title}
+		rows={rows.filter((r) => r.name.toLowerCase().includes(query.toLowerCase()))}
+		{columns}
+		key={(r) => r.id}
+	/>
+{/if}
