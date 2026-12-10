@@ -115,8 +115,8 @@
 	}
 	.group-title {
 		margin: 0;
-		font-size: var(--text-md);
-		font-weight: 600;
+		font-size: var(--h2-size);
+		font-weight: var(--h2-weight);
 		line-height: 1.3;
 	}
 	.group-description {

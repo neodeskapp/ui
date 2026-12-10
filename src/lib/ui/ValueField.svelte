@@ -62,9 +62,9 @@
 		align-items: stretch;
 		max-width: 100%;
 		min-height: var(--control-h-sm);
-		border: 1px solid var(--rule);
-		border-radius: var(--radius);
-		background: var(--bg-subtle);
+		border: 1px solid var(--value-line);
+		border-radius: var(--field-radius);
+		background: var(--value-bg);
 	}
 	/* One line, cut at the field's end; the field keeps its height */
 	.value {
@@ -88,7 +88,7 @@
 		height: auto;
 		padding: 0 var(--space-3);
 		border: 0;
-		border-inline-start: 1px solid var(--rule);
+		border-inline-start: 1px solid var(--value-line);
 		background: transparent;
 		color: var(--accent);
 		font: inherit;

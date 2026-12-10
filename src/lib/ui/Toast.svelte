@@ -92,10 +92,10 @@
 		box-sizing: border-box;
 		width: min(380px, calc(100vw - 2 * var(--space-4)));
 		padding: var(--space-3);
-		border: 1px solid var(--rule);
-		border-radius: var(--radius);
+		border: 1px solid var(--float-line);
+		border-radius: var(--float-radius);
 		background: var(--bg-float);
-		box-shadow: var(--shadow-float);
+		box-shadow: var(--float-shadow);
 		color: var(--text);
 		pointer-events: auto;
 	}

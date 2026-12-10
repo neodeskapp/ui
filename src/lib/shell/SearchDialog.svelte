@@ -386,7 +386,7 @@
 		max-height: calc(100dvh - 120px);
 		overflow: hidden;
 		border: 1px solid var(--np-line-strong);
-		border-radius: 14px;
+		border-radius: calc(var(--shell-radius) + 4px);
 		background: var(--np-raised);
 		box-shadow: var(--np-shadow);
 		color: var(--text);
@@ -501,7 +501,7 @@
 		gap: 10px;
 		min-height: 40px;
 		padding: 6px 10px;
-		border-radius: 8px;
+		border-radius: var(--nav-radius);
 		cursor: pointer;
 	}
 	.search-result > :global(.material-icons) {

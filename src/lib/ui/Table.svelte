@@ -616,9 +616,9 @@
 		border-bottom: 1px solid var(--rule);
 		/* No band: muted text between two rules. The background only covers rows scrolling under it. */
 		background: var(--bg);
-		color: var(--text-muted);
-		font-size: var(--text-sm);
-		font-weight: 600;
+		color: var(--th-ink);
+		font-size: var(--th-size);
+		font-weight: var(--strong);
 		text-align: start;
 		white-space: nowrap;
 	}
@@ -647,10 +647,10 @@
 	}
 
 	.data-table tbody tr:not(.state-row, .spacer, .skeleton-row):hover > :is(td, th) {
-		background: var(--bg-subtle);
+		background: var(--row-hover-bg);
 	}
 	.data-table tr.selected > :is(td, th) {
-		background: var(--hover);
+		background: var(--row-selected-bg);
 	}
 	.data-table tbody tr.is-clickable {
 		cursor: pointer;

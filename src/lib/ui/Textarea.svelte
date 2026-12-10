@@ -39,9 +39,10 @@
 		width: 100%;
 		min-height: 80px;
 		padding: var(--space-2) var(--control-pad-x-sm);
-		border: 1px solid var(--border);
-		border-radius: var(--control-radius);
-		background: var(--bg);
+		border: 0 solid var(--field-line);
+		border-width: var(--area-bw, var(--field-bw));
+		border-radius: var(--field-radius);
+		background: var(--field-bg);
 		color: var(--text);
 		font: inherit;
 		line-height: var(--control-leading);
@@ -57,7 +58,7 @@
 		outline-offset: var(--focus-offset);
 	}
 	.form-input:disabled {
-		background: var(--bg-subtle);
+		background: var(--field-off-bg);
 		color: var(--text-muted);
 	}
 	.form-input[aria-invalid='true'] {

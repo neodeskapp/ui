@@ -216,7 +216,7 @@
 		max-width: 100%;
 		border-inline-start: 1px solid var(--rule);
 		background: var(--bg-float);
-		box-shadow: var(--shadow-float);
+		box-shadow: var(--float-shadow);
 		color: var(--text);
 		text-align: start;
 		transform: none;
