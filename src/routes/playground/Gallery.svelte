@@ -111,6 +111,10 @@
 		kSm: 'sm',
 		kSmGhost: 'sm ghost',
 		kSmPrimary: 'sm primary',
+		kFlush: 'flush, clipped',
+		kSmFlush: 'sm flush, clipped',
+		greeting: 'Voicemail greeting',
+		upload: 'Upload',
 		kClose: 'close',
 		kKebab: 'row menu',
 		kCopy: 'copy',
@@ -744,6 +748,26 @@
 				{#each ['', 'is-hover', 'is-focus', 'dis'] as st (st)}
 					<Button size="sm" variant="primary" class={st === 'dis' ? '' : st} disabled={st === 'dis'}
 						>{S.saveFlow}</Button
+					>
+				{/each}
+				<span class="kit-label">{S.kFlush}</span>
+				{#each ['', 'is-hover', 'is-focus', 'dis'] as st (st)}
+					<span class="flush-example"
+						><span>{S.greeting}</span><Button flush class={st === 'dis' ? '' : st} disabled={st === 'dis'}
+							><span>{S.upload}</span></Button
+						></span
+					>
+				{/each}
+				<span class="kit-label">{S.kSmFlush}</span>
+				{#each ['', 'is-hover', 'is-focus', 'dis'] as st (st)}
+					<span class="flush-example"
+						><span>{S.greeting}</span><Button
+							flush
+							size="sm"
+							icon="upload"
+							class={st === 'dis' ? '' : st}
+							disabled={st === 'dis'}>{S.upload}</Button
+						></span
 					>
 				{/each}
 			</div>
@@ -1650,6 +1674,15 @@
 	}
 	.kit-grid.kit-grid-5 {
 		grid-template-columns: 9rem repeat(5, max-content);
+	}
+	/* The column text starts after a gutter inside the clipping edge. */
+	.flush-example {
+		--flush-start-gutter: calc(var(--control-pad-x) + 1px);
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		padding-inline-start: var(--flush-start-gutter);
+		overflow: hidden;
 	}
 	.kit-label {
 		color: var(--text-muted);

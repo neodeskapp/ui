@@ -28,6 +28,8 @@
 		icon?: string;
 		variant?: 'secondary' | 'ghost' | 'primary';
 		size?: 'default' | 'sm';
+		/** Labelled button only: lines its text up with the text above it (Button's flush) */
+		flush?: boolean;
 		align?: 'start' | 'end';
 		at?: { x: number; y: number } | null;
 		disabled?: boolean;
@@ -44,6 +46,7 @@
 		icon,
 		variant = 'secondary',
 		size = 'default',
+		flush = false,
 		align,
 		at = null,
 		disabled = false,
@@ -104,7 +107,17 @@
 	{#if kebab}
 		<IconButton bind:element={iconOnly} icon="more_vert" {label} {disabled} {onclick} {onkeydown} {...aria} />
 	{:else}
-		<Button bind:element={labelled} {variant} {size} {icon} {disabled} {onclick} {onkeydown} {...aria}>
+		<Button
+			bind:element={labelled}
+			{variant}
+			{size}
+			{flush}
+			{icon}
+			{disabled}
+			{onclick}
+			{onkeydown}
+			{...aria}
+		>
 			{label}<Icon name="expand_more" class="btn-caret" />
 		</Button>
 	{/if}

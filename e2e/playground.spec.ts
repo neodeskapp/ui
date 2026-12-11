@@ -173,6 +173,59 @@ test('in a Windows contrast theme the chosen row of a choice list has a frame', 
 	expect(await chosen.evaluate((el) => getComputedStyle(el).outlineStyle)).toBe('solid');
 });
 
+test('flush text buttons keep symmetric padding and their focus outline inside a clipped column', async ({
+	page
+}) => {
+	await page.goto('/components/kit-buttons');
+	const examples = page.locator('.flush-example');
+	await expect(examples).toHaveCount(8);
+	for (const direction of ['ltr', 'rtl']) {
+		for (const index of [0, 4]) {
+			const example = examples.nth(index);
+			await example.evaluate((el, dir) => el.setAttribute('dir', dir), direction);
+			const button = example.getByRole('button', { name: 'Upload' });
+			const geometry = await button.evaluate((el) => {
+				const style = getComputedStyle(el);
+				const rtl = style.direction === 'rtl';
+				const start = (rect: DOMRect) => (rtl ? -rect.right : rect.left);
+				const parent = el.parentElement!;
+				return {
+					frameStart: start(el.getBoundingClientRect()),
+					contentStart: start(el.firstElementChild!.getBoundingClientRect()),
+					columnStart: start(parent.firstElementChild!.getBoundingClientRect()),
+					clipStart: start(parent.getBoundingClientRect()),
+					startPadding: parseFloat(style.paddingInlineStart) + parseFloat(style.borderInlineStartWidth),
+					endPadding: parseFloat(style.paddingInlineEnd) + parseFloat(style.borderInlineEndWidth),
+					overflow: getComputedStyle(parent).overflow
+				};
+			});
+			expect(geometry.startPadding, `${direction}, example ${index}`).toBe(geometry.endPadding);
+			expect(geometry.startPadding).toBeGreaterThan(0);
+			expect(geometry.contentStart).toBe(geometry.columnStart);
+			expect(geometry.frameStart).toBeGreaterThanOrEqual(geometry.clipStart);
+			expect(geometry.overflow).toBe('hidden');
+		}
+	}
+
+	const button = examples.first().getByRole('button', { name: 'Upload' });
+	const background = await button.evaluate((el) => getComputedStyle(el).backgroundColor);
+	await button.hover();
+	await expect(button).not.toHaveCSS('background-color', background);
+	await page.mouse.move(0, 0);
+
+	for (const forcedColors of ['none', 'active'] as const) {
+		await page.emulateMedia({ forcedColors });
+		await page.keyboard.press('Tab');
+		await button.focus();
+		await expect(button).toBeFocused();
+		await expect(button).toHaveCSS('outline-style', 'solid');
+		await expect(button).toHaveCSS('outline-offset', '-2px');
+	}
+
+	await examples.first().evaluate((el) => el.style.setProperty('--flush-start-gutter', '0px'));
+	await expect(button).toHaveCSS('margin-inline-start', '0px');
+});
+
 test("in a narrow column a row's actions keep their size and the title gives way", async ({ page }) => {
 	await page.setViewportSize({ width: 360, height: 800 });
 	await page.goto('/components/x-lists');

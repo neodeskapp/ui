@@ -10,7 +10,9 @@
   file name), which the app router then leaves to the browser. A disabled
   link loses its href, so it can't be followed. icon: a
   meaning from ICONS before the label (Connect, Add, Download, Copy,
-  Refresh, Approve...; not on Save).
+  Refresh, Approve...; not on Save). flush: a text button uses the
+  column's --flush-start-gutter so its label or icon aligns with the
+  text above it. The gutter is space inside the clipping edge.
 -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
@@ -27,6 +29,8 @@
 		/** With href: the link is a file download (true, or the file name to save as) */
 		download?: boolean | string;
 		block?: boolean;
+		/** Align a text button with its column by using the reserved --flush-start-gutter */
+		flush?: boolean;
 		/** Shows the button as busy and blocks clicks (double-submit guard) */
 		busy?: boolean;
 		class?: string;
@@ -41,6 +45,7 @@
 		href,
 		download,
 		block = false,
+		flush = false,
 		busy = false,
 		type = 'button',
 		disabled = false,
@@ -59,6 +64,7 @@
 		variant !== 'secondary' && `btn-${variant}`,
 		size === 'sm' && 'btn-sm',
 		block && 'btn-block',
+		flush && (variant === 'secondary' || variant === 'ghost' || variant === 'danger-quiet') && 'btn-flush',
 		cls
 	]);
 </script>
@@ -216,11 +222,24 @@
 	.btn-block {
 		width: 100%;
 	}
+	/* Keep the button's padding and use only room reserved inside the clipping edge. */
+	.btn-flush {
+		--flush-pad-x: var(--control-pad-x);
+		--focus-offset: -2px;
+		justify-content: flex-start;
+		margin-inline-start: calc(-1 * min(var(--flush-start-gutter, 0px), var(--flush-pad-x) + 1px));
+	}
+	.btn-flush.btn-sm {
+		--flush-pad-x: var(--control-pad-x-sm);
+	}
 	/* Windows contrast themes: buttons get the system's frame back, so a text
 	   button still reads as a button */
 	@media (forced-colors: active) {
 		.btn:not(.btn-link) {
 			border-color: ButtonText;
+		}
+		.btn-flush:focus-visible {
+			outline: 2px solid Highlight;
 		}
 	}
 </style>

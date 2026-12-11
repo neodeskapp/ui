@@ -88,6 +88,12 @@ reads.
   square), so colour is never the only cue. A toast says its tone in words only when it has no
   title.
 
+For a text button at the start of a column, set `flush` on Button or a labelled MenuButton.
+Set `--flush-start-gutter` to the space reserved before the column text, inside its clipping edge.
+A column can reserve that space with `padding-inline-start: var(--flush-start-gutter)`.
+Use `calc(var(--control-pad-x) + 1px)` for the default size or
+`calc(var(--control-pad-x-sm) + 1px)` for the small size. Both sizes keep their usual padding.
+
 ## Change a component
 
 1. Work in a branch of this repository: `npm ci`, then `npm run dev` opens the playground on port
