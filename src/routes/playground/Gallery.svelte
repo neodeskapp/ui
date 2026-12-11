@@ -112,6 +112,7 @@
 		kSmGhost: 'sm ghost',
 		kSmPrimary: 'sm primary',
 		kFlush: 'flush',
+		kSmFlush: 'sm flush',
 		greeting: 'Voicemail greeting',
 		upload: 'Upload',
 		kClose: 'close',
@@ -751,9 +752,18 @@
 				{/each}
 				<span class="kit-label">{S.kFlush}</span>
 				{#each ['', 'is-hover', 'is-focus', 'dis'] as st (st)}
-					<span class="kit-flush"
+					<span class="flush-example"
+						><span>{S.greeting}</span><Button flush class={st === 'dis' ? '' : st} disabled={st === 'dis'}
+							><span>{S.upload}</span></Button
+						></span
+					>
+				{/each}
+				<span class="kit-label">{S.kSmFlush}</span>
+				{#each ['', 'is-hover', 'is-focus', 'dis'] as st (st)}
+					<span class="flush-example"
 						><span>{S.greeting}</span><Button
 							flush
+							size="sm"
 							icon="upload"
 							class={st === 'dis' ? '' : st}
 							disabled={st === 'dis'}>{S.upload}</Button
@@ -1666,10 +1676,11 @@
 		grid-template-columns: 9rem repeat(5, max-content);
 	}
 	/* A line of text with a flush text button under it: the two start on one edge */
-	.kit-flush {
+	.flush-example {
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
+		overflow: clip;
 	}
 	.kit-label {
 		color: var(--text-muted);

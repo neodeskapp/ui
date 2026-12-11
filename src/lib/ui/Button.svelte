@@ -12,8 +12,8 @@
   meaning from ICONS before the label (Connect, Add, Download, Copy,
   Refresh, Approve...; not on Save). flush: a text button that starts a
   row or a line of its own puts its first letter (or icon) on the column's
-  text edge, under the label or text above it; its hover tint reaches
-  into the space before. A filled button keeps its place.
+  text edge, under the label or text above it. The padding at the end
+  keeps the hit area wide.
 -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
@@ -65,7 +65,7 @@
 		variant !== 'secondary' && `btn-${variant}`,
 		size === 'sm' && 'btn-sm',
 		block && 'btn-block',
-		flush && 'btn-flush',
+		flush && (variant === 'secondary' || variant === 'ghost' || variant === 'danger-quiet') && 'btn-flush',
 		cls
 	]);
 </script>
@@ -223,23 +223,30 @@
 	.btn-block {
 		width: 100%;
 	}
-	/* Flush: the padding and the frame's width move into the space before,
-	   so the label starts where the text above it starts. A filled button
-	   shows its box, so it stays where it is. */
+	/* Keep the hit area and focus outline inside the row's clipping edge. */
 	.btn-flush {
-		margin-inline-start: calc(-1 * (var(--control-pad-x) + 1px));
+		--flush-pad-x: var(--control-pad-x);
+		--focus-offset: -2px;
+		justify-content: flex-start;
+		padding-inline: 0 calc(2 * var(--flush-pad-x) + 1px);
+		border-inline-start-width: 0;
 	}
 	.btn-flush.btn-sm {
-		margin-inline-start: calc(-1 * (var(--control-pad-x-sm) + 1px));
-	}
-	.btn-flush:is(.btn-primary, .btn-danger, .btn-link) {
-		margin-inline-start: 0;
+		--flush-pad-x: var(--control-pad-x-sm);
 	}
 	/* Windows contrast themes: buttons get the system's frame back, so a text
 	   button still reads as a button */
 	@media (forced-colors: active) {
 		.btn:not(.btn-link) {
 			border-color: ButtonText;
+		}
+		.btn-flush {
+			outline: 1px solid ButtonText;
+			outline-offset: -1px;
+		}
+		.btn-flush:focus-visible {
+			outline: 2px solid Highlight;
+			outline-offset: var(--focus-offset);
 		}
 	}
 </style>

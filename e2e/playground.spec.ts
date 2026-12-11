@@ -173,6 +173,39 @@ test('in a Windows contrast theme the chosen row of a choice list has a frame', 
 	expect(await chosen.evaluate((el) => getComputedStyle(el).outlineStyle)).toBe('solid');
 });
 
+test('flush text buttons keep their label and focus outline inside the row', async ({ page }) => {
+	await page.goto('/components/kit-buttons');
+	const examples = page.locator('.flush-example');
+	await expect(examples).toHaveCount(8);
+	for (const direction of ['ltr', 'rtl']) {
+		for (const index of [0, 4]) {
+			const example = examples.nth(index);
+			await example.evaluate((el, dir) => el.setAttribute('dir', dir), direction);
+			const button = example.getByRole('button', { name: 'Upload' });
+			const { frame, content, parent } = await button.evaluate((el) => {
+				const edge = (rect: DOMRect) => (getComputedStyle(el).direction === 'rtl' ? rect.right : rect.left);
+				return {
+					frame: edge(el.getBoundingClientRect()),
+					content: edge(el.firstElementChild!.getBoundingClientRect()),
+					parent: edge(el.parentElement!.getBoundingClientRect())
+				};
+			});
+			expect(frame).toBe(parent);
+			expect(content).toBe(parent);
+		}
+	}
+
+	const button = examples.first().getByRole('button', { name: 'Upload' });
+	for (const forcedColors of ['none', 'active'] as const) {
+		await page.emulateMedia({ forcedColors });
+		await page.keyboard.press('Tab');
+		await button.focus();
+		await expect(button).toBeFocused();
+		await expect(button).toHaveCSS('outline-style', 'solid');
+		await expect(button).toHaveCSS('outline-offset', '-2px');
+	}
+});
+
 test("in a narrow column a row's actions keep their size and the title gives way", async ({ page }) => {
 	await page.setViewportSize({ width: 360, height: 800 });
 	await page.goto('/components/x-lists');
