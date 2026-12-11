@@ -10,10 +10,9 @@
   file name), which the app router then leaves to the browser. A disabled
   link loses its href, so it can't be followed. icon: a
   meaning from ICONS before the label (Connect, Add, Download, Copy,
-  Refresh, Approve...; not on Save). flush: a text button that starts a
-  row or a line of its own puts its first letter (or icon) on the column's
-  text edge, under the label or text above it. The padding at the end
-  keeps the hit area wide.
+  Refresh, Approve...; not on Save). flush: a text button uses the
+  column's --flush-start-gutter so its label or icon aligns with the
+  text above it. The gutter is space inside the clipping edge.
 -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
@@ -30,7 +29,7 @@
 		/** With href: the link is a file download (true, or the file name to save as) */
 		download?: boolean | string;
 		block?: boolean;
-		/** A text button at the start of a row: its text lines up with the text above it */
+		/** Align a text button with its column by using the reserved --flush-start-gutter */
 		flush?: boolean;
 		/** Shows the button as busy and blocks clicks (double-submit guard) */
 		busy?: boolean;
@@ -223,13 +222,12 @@
 	.btn-block {
 		width: 100%;
 	}
-	/* Keep the hit area and focus outline inside the row's clipping edge. */
+	/* Keep the button's padding and use only room reserved inside the clipping edge. */
 	.btn-flush {
 		--flush-pad-x: var(--control-pad-x);
 		--focus-offset: -2px;
 		justify-content: flex-start;
-		padding-inline: 0 calc(2 * var(--flush-pad-x) + 1px);
-		border-inline-start-width: 0;
+		margin-inline-start: calc(-1 * min(var(--flush-start-gutter, 0px), var(--flush-pad-x) + 1px));
 	}
 	.btn-flush.btn-sm {
 		--flush-pad-x: var(--control-pad-x-sm);
@@ -240,13 +238,8 @@
 		.btn:not(.btn-link) {
 			border-color: ButtonText;
 		}
-		.btn-flush {
-			outline: 1px solid ButtonText;
-			outline-offset: -1px;
-		}
 		.btn-flush:focus-visible {
 			outline: 2px solid Highlight;
-			outline-offset: var(--focus-offset);
 		}
 	}
 </style>

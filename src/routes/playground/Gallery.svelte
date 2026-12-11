@@ -111,8 +111,8 @@
 		kSm: 'sm',
 		kSmGhost: 'sm ghost',
 		kSmPrimary: 'sm primary',
-		kFlush: 'flush',
-		kSmFlush: 'sm flush',
+		kFlush: 'flush, clipped',
+		kSmFlush: 'sm flush, clipped',
 		greeting: 'Voicemail greeting',
 		upload: 'Upload',
 		kClose: 'close',
@@ -1675,12 +1675,14 @@
 	.kit-grid.kit-grid-5 {
 		grid-template-columns: 9rem repeat(5, max-content);
 	}
-	/* A line of text with a flush text button under it: the two start on one edge */
+	/* The column text starts after a gutter inside the clipping edge. */
 	.flush-example {
+		--flush-start-gutter: calc(var(--control-pad-x) + 1px);
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
-		overflow: clip;
+		padding-inline-start: var(--flush-start-gutter);
+		overflow: hidden;
 	}
 	.kit-label {
 		color: var(--text-muted);
