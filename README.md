@@ -109,14 +109,18 @@ reads.
 
 ## Try a kit change inside a product before it is merged
 
-In the product's checkout, point the submodule at your branch, run the product as usual, and put it
-back afterwards:
+In the product's checkout, point the submodule at your branch, stage it, run the product as usual,
+and put it back afterwards. The product's build uses the kit at the commit the checkout pins: it
+stops on a kit with commits past the pin and moves an older one back, unless the kit's commit is
+staged with `git add web-ui/kit`:
 
 ```sh
 git -C web-ui/kit fetch origin my-branch
 git -C web-ui/kit checkout FETCH_HEAD
+git add web-ui/kit
 cd web-ui && npm run dev
 # back to the pinned commit
+git restore --staged web-ui/kit
 git submodule update web-ui/kit
 ```
 
