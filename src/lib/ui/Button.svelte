@@ -10,7 +10,10 @@
   file name), which the app router then leaves to the browser. A disabled
   link loses its href, so it can't be followed. icon: a
   meaning from ICONS before the label (Connect, Add, Download, Copy,
-  Refresh, Approve...; not on Save).
+  Refresh, Approve...; not on Save). flush: a text button that starts a
+  row or a line of its own puts its first letter (or icon) on the column's
+  text edge, under the label or text above it; its hover tint reaches
+  into the space before. A filled button keeps its place.
 -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
@@ -27,6 +30,8 @@
 		/** With href: the link is a file download (true, or the file name to save as) */
 		download?: boolean | string;
 		block?: boolean;
+		/** A text button at the start of a row: its text lines up with the text above it */
+		flush?: boolean;
 		/** Shows the button as busy and blocks clicks (double-submit guard) */
 		busy?: boolean;
 		class?: string;
@@ -41,6 +46,7 @@
 		href,
 		download,
 		block = false,
+		flush = false,
 		busy = false,
 		type = 'button',
 		disabled = false,
@@ -59,6 +65,7 @@
 		variant !== 'secondary' && `btn-${variant}`,
 		size === 'sm' && 'btn-sm',
 		block && 'btn-block',
+		flush && 'btn-flush',
 		cls
 	]);
 </script>
@@ -215,6 +222,18 @@
 	}
 	.btn-block {
 		width: 100%;
+	}
+	/* Flush: the padding and the frame's width move into the space before,
+	   so the label starts where the text above it starts. A filled button
+	   shows its box, so it stays where it is. */
+	.btn-flush {
+		margin-inline-start: calc(-1 * (var(--control-pad-x) + 1px));
+	}
+	.btn-flush.btn-sm {
+		margin-inline-start: calc(-1 * (var(--control-pad-x-sm) + 1px));
+	}
+	.btn-flush:is(.btn-primary, .btn-danger, .btn-link) {
+		margin-inline-start: 0;
 	}
 	/* Windows contrast themes: buttons get the system's frame back, so a text
 	   button still reads as a button */
