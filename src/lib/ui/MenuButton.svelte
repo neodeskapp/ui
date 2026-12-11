@@ -107,7 +107,17 @@
 	{#if kebab}
 		<IconButton bind:element={iconOnly} icon="more_vert" {label} {disabled} {onclick} {onkeydown} {...aria} />
 	{:else}
-		<Button bind:element={labelled} {variant} {size} {flush} {icon} {disabled} {onclick} {onkeydown} {...aria}>
+		<Button
+			bind:element={labelled}
+			{variant}
+			{size}
+			{flush}
+			{icon}
+			{disabled}
+			{onclick}
+			{onkeydown}
+			{...aria}
+		>
 			{label}<Icon name="expand_more" class="btn-caret" />
 		</Button>
 	{/if}
